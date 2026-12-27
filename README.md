@@ -16,10 +16,15 @@ Then open http://localhost:3000.
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Production build and type check |
+| `npm run build` | Type check and static build into `out/` |
 | `npm run lint` | ESLint |
 | `npm test` | Scoring and data tests (needs Node 22.18 or later) |
 | `npm run import-mentions -- mentions.csv` | Rebuilds `src/data/mentions.json` from the collected guide mentions |
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds and puts the site on GitHub Pages.
+The repository's Pages source must be set to **GitHub Actions**.
 
 ## Structure
 
