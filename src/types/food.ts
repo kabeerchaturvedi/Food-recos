@@ -12,10 +12,17 @@ export interface Restaurant {
   id: string;
   slug: string;
   name: string;
+  /** Name used in src/data/mentions.json, when it differs from `name`. */
+  mentionedAs?: string;
   /** Neighbourhood, e.g. "C-Scheme". */
   area: string;
   /** Rough cost for two, in rupees. */
   costForTwo: number | null;
+  /** Opening hours, e.g. "8 AM – 11 PM". Null when no source gives them. */
+  hours: string | null;
+  pureVeg: boolean;
+  /** The page the hours and cost come from. */
+  detailsUrl: string | null;
   /**
    * Used to link out to Google Maps. The Places API policy allows storing place
    * IDs, but not names, addresses or review text fetched from the API.
@@ -38,8 +45,55 @@ export interface Dish {
   /** One line on why to order it. */
   reason: string;
   photo: { src: string; alt: string; credit: string } | null;
+  scene: Scene;
   /** Picked by hand for the must-tries section. */
   mustTry: boolean;
+}
+
+/** Which illustration stands in until there is a photo. */
+export type Scene = "kachori" | "lassi" | "chaat" | "coffee" | "ghewar" | "curry" | "haveli" | "bazaar" | "jalebi" | "chai";
+
+export type TimeOfDay = "morning" | "afternoon" | "evening";
+
+/** One place on the homepage or on a trail, with what to order there. */
+export interface Pick {
+  restaurantId: Restaurant["id"];
+  /** What to order. Every item appears in at least one guide. */
+  order: string;
+  note: string;
+  scene: Scene;
+}
+
+export interface Craving extends Pick {
+  label: string;
+  badge: string;
+}
+
+export interface TrailStop extends Pick {
+  times: TimeOfDay[];
+  badge: string;
+  tip: string;
+}
+
+export interface Trail {
+  slug: string;
+  name: string;
+  summary: string;
+  /** Matches the start of `area` in the mentions, to count the places we know there. */
+  areas: string[];
+  /** Empty until the guide is written. */
+  stops: TrailStop[];
+}
+
+/** One guide mentioning one place, as imported by scripts/import-mentions.mjs. */
+export interface Mention {
+  place: string;
+  area: string;
+  dish: string | null;
+  sentiment: number;
+  source: ReviewSource;
+  url: string;
+  publishedAt: string;
 }
 
 /** One person's opinion, about a restaurant or one dish there. */
