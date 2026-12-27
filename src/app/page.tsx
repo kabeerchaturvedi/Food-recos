@@ -1,28 +1,37 @@
+import Image from "next/image";
 import Link from "next/link";
 import { DebatedList } from "@/components/debated-list";
 import { DishBoard } from "@/components/dish-board";
-import { JaipurPhotos } from "@/components/jaipur-photos";
 import { Ranking } from "@/components/ranking";
 import { getDebated, getGuideCount, getMustTries, getRankedPlaces } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
+import jaipurPostcards from "@/images/jaipur-postcards.webp";
 
 export default function Home() {
   const places = getRankedPlaces();
   return (
     <>
-      <section className="relative isolate grid min-h-[max(165vw,600px)] place-items-center bg-emerald text-white md:min-h-[max(42vw,600px)]">
-        <JaipurPhotos />
-        <div className="shell flex flex-col items-center gap-5 py-12 text-center">
-          <h1 className="headline text-[56px] sm:text-[80px] lg:text-[112px]">Where to eat in Jaipur</h1>
-          <p className="max-w-130 text-lg text-pretty lg:text-xl">
-            {places.length} places, ranked by what {getGuideCount()} food guides and a few Reddit regulars agree on.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="#list" className="rounded-full bg-marigold px-6 py-3.5 font-extrabold text-coal hover:bg-white">See the list</Link>
-            <Link href={GUIDE_HREF} className="rounded-full border-[1.5px] border-white px-6 py-3 font-bold hover:bg-white hover:text-coal">
-              Walk the Old City
-            </Link>
+      <section className="bg-emerald text-white">
+        <div className="shell grid gap-10 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:py-8 lg:gap-16">
+          <div className="flex flex-col items-start gap-6">
+            <h1 className="headline text-[52px] sm:text-[72px] md:text-[56px] lg:text-[72px] xl:text-[104px]">Where to eat in Jaipur</h1>
+            <p className="max-w-120 text-lg text-pretty text-emerald-soft lg:text-xl">
+              {places.length} places, ranked by what {getGuideCount()} food guides and a few Reddit regulars agree on.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="#list" className="rounded-full bg-marigold px-6 py-3.5 font-extrabold text-coal hover:bg-white">See the list</Link>
+              <Link href={GUIDE_HREF} className="rounded-full border-[1.5px] border-emerald-line px-6 py-3 font-bold hover:border-white">
+                Walk the Old City
+              </Link>
+            </div>
           </div>
+          {/* A phone shows the top half, down to the title, so the list stays close. */}
+          <Image
+            src={jaipurPostcards}
+            alt="Twelve photos of Jaipur's palaces, gates and painted arches, titled Jaipur Postcards"
+            preload
+            className="w-full object-cover object-top max-md:aspect-square md:w-72 lg:w-92"
+          />
         </div>
       </section>
 
