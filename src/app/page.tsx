@@ -1,61 +1,81 @@
+import Link from "next/link";
+import { CravingHero } from "@/components/craving-hero";
 import { DishCard } from "@/components/dish-card";
-import { ScoreBadge } from "@/components/score-badge";
-import { getMustTries, getRestaurants } from "@/lib/food";
+import { HiddenGems } from "@/components/hidden-gems";
+import { Icon } from "@/components/icon";
+import { Marquee } from "@/components/marquee";
+import { PlaceCard } from "@/components/place-card";
+import { SectionHeading } from "@/components/section-heading";
+import { TrailCard } from "@/components/trail-card";
+import { getCravings, getGems, getGuideCount, getMustTries, getOpenings, getTrails } from "@/lib/food";
+import { GUIDE_HREF } from "@/lib/routes";
+
+const ASIDE = "max-w-md text-body-md text-pretty text-on-surface-variant";
 
 export default function Home() {
   return (
     <>
-      <header className="bg-rose">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-          <h1 className="font-display max-w-3xl text-5xl leading-[1.05] text-balance sm:text-7xl">
-            What to eat in Jaipur
-          </h1>
-          <p className="mt-5 max-w-xl text-lg">
-            Dishes worth crossing the city for, and where to order them, based on what people say online.
+      <section id="cravings" className="shell py-8 lg:py-16">
+        <CravingHero cravings={getCravings()}>
+          <span className="inline-flex items-center gap-1 self-start rounded-full bg-surface-variant px-4 py-1 text-label-sm text-on-surface-variant">
+            <Icon name="verified" className="size-3.5 text-accent" />
+            Zero paid listings · Drawn from {getGuideCount()} food guides
+          </span>
+          <h1 className="font-display text-display-lg-mobile text-balance lg:text-display-lg">Eat Jaipur Like You Live Here.</h1>
+          <p className="max-w-prose text-body-lg text-pretty text-on-surface-variant">
+            Skip the discount coupons. Pick what you are craving right now to jump straight to the Pink City&apos;s sharpest kadhais,
+            kulhad stalls, and courtyard kitchens.
           </p>
+        </CravingHero>
+      </section>
+
+      <Marquee />
+
+      <section aria-labelledby="must-tries" className="shell reveal py-8 lg:py-16">
+        <SectionHeading id="must-tries" eyebrow="Most agreed on" title="Jaipur Must-Tries">
+          <p className={ASIDE}>
+            Each score out of 10 combines every guide that names the dish there. One rave isn&apos;t enough to rank high.
+          </p>
+        </SectionHeading>
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {getMustTries().map((dish) => (
+            <DishCard key={dish.id} dish={dish} />
+          ))}
         </div>
-      </header>
+      </section>
 
-      <p className="bg-maroon px-5 py-3 text-center text-sm text-white">
-        Preview with sample places and prices. Real recommendations are on the way.
-      </p>
-
-      <main className="mx-auto w-full max-w-6xl px-5">
-        <section aria-labelledby="must-tries" className="py-14">
-          <h2 id="must-tries" className="font-display text-4xl">Must-tries</h2>
-          <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {getMustTries().map((dish) => (
-              <DishCard key={dish.id} dish={dish} />
+      <div className="border-y border-outline-variant bg-surface-low">
+        <section id="trending" aria-labelledby="trending-title" className="shell reveal py-8 lg:py-16">
+          <SectionHeading id="trending-title" eyebrow="New & notable" title="Trending Openings in Jaipur">
+            <p className={ASIDE}>Rajasthani dining rooms, all-day coffee, and Kashmiri classics that food writers picked out in 2026.</p>
+          </SectionHeading>
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+            {getOpenings().map((pick) => (
+              <PlaceCard key={pick.place.id} pick={pick} />
             ))}
           </div>
         </section>
+      </div>
 
-        <section aria-labelledby="restaurants" className="py-14">
-          <h2 id="restaurants" className="font-display text-4xl">Restaurants</h2>
-          <ul className="mt-6 divide-y divide-maroon/20 border-y border-maroon/20">
-            {getRestaurants().map((place) => (
-              <li key={place.id} className="flex items-center justify-between gap-4 py-4">
-                <div>
-                  <h3 className="text-lg font-semibold">{place.name}</h3>
-                  <p className="text-sm">
-                    {place.area}
-                    {place.costForTwo !== null && <>, about ₹{place.costForTwo} for two</>}
-                  </p>
-                </div>
-                <ScoreBadge score={place.score} />
-              </li>
-            ))}
-          </ul>
-        </section>
+      <section aria-labelledby="trails" className="shell reveal py-8 lg:py-16">
+        <SectionHeading id="trails" eyebrow="On foot" title="Neighborhood Food Trails">
+          <Link href={GUIDE_HREF} className="inline-flex items-center gap-1 text-label-lg text-primary hover:underline">
+            Open Full Old City Guide <Icon name="arrow_forward" className="size-4" />
+          </Link>
+        </SectionHeading>
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {getTrails().map((trail) => (
+            <TrailCard key={trail.slug} trail={trail} />
+          ))}
+        </div>
+      </section>
 
-        <section aria-labelledby="scores" className="max-w-2xl py-14">
-          <h2 id="scores" className="font-display text-4xl">How scores work</h2>
-          <p className="mt-4">
-            People disagree about food, so each score combines every opinion we find into one number out of 10.
-            A dish needs plenty of good reviews to rank high. One rave isn&apos;t enough.
-          </p>
+      <div className="border-t border-outline-variant">
+        <section id="hidden-gems" aria-labelledby="gems-title" className="shell reveal py-8 lg:py-16">
+          <SectionHeading id="gems-title" eyebrow="Local stalwarts" title="Hidden Gems & Morning Rituals" />
+          <HiddenGems {...getGems()} />
         </section>
-      </main>
+      </div>
     </>
   );
 }

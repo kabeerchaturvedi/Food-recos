@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "import-mentions": "node scripts/import-mentions.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
