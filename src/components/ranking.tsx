@@ -134,7 +134,7 @@ export function Ranking({ places }: { places: Place[] }) {
                     aria-hidden="true"
                     className={`absolute left-1/2 -translate-x-1/2 rounded bg-white/75 px-1 text-[11px] leading-4 font-semibold whitespace-nowrap max-sm:text-[10px] ${
                       "labelAbove" in hood ? "bottom-full mb-0.5" : "top-full mt-0.5"
-                    }`}
+                    } ${"wideOnly" in hood && !active ? "max-sm:hidden" : ""}`}
                   >
                     {hood.name}
                   </span>

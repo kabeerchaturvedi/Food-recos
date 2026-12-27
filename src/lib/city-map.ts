@@ -85,29 +85,32 @@ export const PARKS = [
 
 export const LAKE = shape([[26.949, 75.843], [26.952, 75.852], [26.96, 75.853], [26.962, 75.846], [26.957, 75.84]]);
 
-/** Neighbourhoods on the map. Vaishali Nagar and Vidyadhar Bagh sit closer in than they really are, to fit. `areas` match the start of `area` in the mentions. */
+/**
+ * Neighbourhoods on the map. Vaishali Nagar and Vidyadhar Bagh sit closer in than they really are, to fit. `areas` match the start of
+ * `area` in the mentions. `wideOnly` labels are hidden on phones, where they would overlap.
+ */
 export const NEIGHBOURHOODS = [
   { id: "johari-bazaar", name: "Johari Bazaar", at: [26.9185, 75.828], areas: ["Johari Bazaar", "Gopalji Ka Rasta", "Sanganeri Gate"] },
-  { id: "chaura-rasta", name: "Chaura Rasta", labelAbove: true, at: [26.918, 75.8205], areas: ["Chaura Rasta", "Bapu Bazaar"] },
-  { id: "chandpole", name: "Chandpole", labelAbove: true, at: [26.9235, 75.8135], areas: ["Chandpole", "Kishanpol"] },
+  { id: "chaura-rasta", name: "Chaura Rasta", wideOnly: true, labelAbove: true, at: [26.918, 75.8205], areas: ["Chaura Rasta", "Bapu Bazaar"] },
+  { id: "chandpole", name: "Chandpole", wideOnly: true, labelAbove: true, at: [26.9235, 75.8135], areas: ["Chandpole", "Kishanpol"] },
   { id: "city-palace", name: "City Palace", labelAbove: true, at: [26.9275, 75.8245], areas: ["City Palace", "Near Hawa Mahal", "Opposite Hawa Mahal", "Near Govind Dev Ji", "Badi Chopad"] },
   { id: "mi-road", name: "MI Road", at: [26.9165, 75.8095], areas: ["MI Road"] },
   { id: "c-scheme", name: "C-Scheme", at: [26.908, 75.803], areas: ["C-Scheme", "Azad Marg", "Ashok Nagar", "Sardar Patel Marg", "Dhuleshwar", "Behind the High Court"] },
   { id: "station-road", name: "Station Road", at: [26.922, 75.7945], areas: ["Station Road", "Bani Park", "Gopalbari", "Hathroi", "Hotel Pearl Palace"] },
   { id: "civil-lines", name: "Civil Lines", at: [26.9035, 75.7845], areas: ["Civil Lines", "Ajmer Road", "Bais Godam", "22 Godam"] },
-  { id: "ram-niwas", name: "Ram Niwas Garden", at: [26.9105, 75.8215], areas: ["Ram Niwas"] },
-  { id: "narain-niwas", name: "Narain Niwas", labelAbove: true, at: [26.8965, 75.8125], areas: ["Narain Niwas", "Next to Bar Palladio", "Rambagh", "Bhawani Singh", "Near Trimurti"] },
+  { id: "ram-niwas", name: "Ram Niwas Garden", wideOnly: true, at: [26.9105, 75.8215], areas: ["Ram Niwas"] },
+  { id: "narain-niwas", name: "Narain Niwas", wideOnly: true, labelAbove: true, at: [26.8965, 75.8125], areas: ["Narain Niwas", "Next to Bar Palladio", "Rambagh", "Bhawani Singh", "Near Trimurti"] },
   { id: "raja-park", name: "Raja Park", at: [26.8975, 75.8295], areas: ["Raja Park"] },
   { id: "jkk", name: "Jawahar Kala Kendra", labelAbove: true, at: [26.8805, 75.8055], areas: ["Jawahar Kala Kendra", "Lal Kothi"] },
   { id: "malviya-nagar", name: "Malviya Nagar", at: [26.855, 75.8155], areas: ["Malviya Nagar", "Smriti Van", "JLN Marg"] },
   { id: "tonk-road", name: "Tonk Road", at: [26.843, 75.7955], areas: ["Tonk Road", "Hotel Clarks Amer", "Near Patrika Gate"] },
   { id: "mansarovar", name: "Mansarovar", at: [26.858, 75.764], areas: ["Mansarovar"] },
-  { id: "vaishali", name: "Vaishali Nagar", labelAbove: true, at: [26.911, 75.773], areas: ["Vaishali", "Chitrakoot"] },
-  { id: "vidyadhar-bagh", name: "Vidyadhar Bagh", at: [26.9075, 75.8445], areas: ["Vidyadhar"] },
+  { id: "vaishali", name: "Vaishali Nagar", wideOnly: true, labelAbove: true, at: [26.911, 75.773], areas: ["Vaishali", "Chitrakoot"] },
+  { id: "vidyadhar-bagh", name: "Vidyadhar Bagh", wideOnly: true, at: [26.9075, 75.8445], areas: ["Vidyadhar"] },
   { id: "nahargarh", name: "Nahargarh", at: [26.943, 75.8145], areas: ["Nahargarh"] },
   { id: "amer", name: "Amer", at: [26.984, 75.85], areas: ["Amer"] },
   { id: "sikar-road", name: "Sikar Road", at: [26.962, 75.777], areas: ["Sikar"] },
-] as const satisfies readonly { id: string; name: string; labelAbove?: boolean; at: LatLng; areas: readonly string[] }[];
+] as const satisfies readonly { id: string; name: string; labelAbove?: boolean; wideOnly?: boolean; at: LatLng; areas: readonly string[] }[];
 
 export type NeighbourhoodId = (typeof NEIGHBOURHOODS)[number]["id"];
 
