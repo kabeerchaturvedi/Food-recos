@@ -25,21 +25,13 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-emerald text-emerald-soft">
-      <div className="shell grid gap-8 py-12 md:grid-cols-2">
+      <div className="shell py-12">
         <div className="flex max-w-md flex-col gap-2">
           <span className="font-display text-[22px] font-extrabold text-gulabi">{SITE_NAME}</span>
           <p>
             Drawn from {getGuideCount()} published food guides and the picks of {getRedditUserCount()} Reddit users. Nobody pays to be listed. Hours and prices can change, so check before you go.
           </p>
         </div>
-        <p className="max-w-md md:justify-self-end">
-          Hawa Mahal photo by{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-4">
-            Chainwit.
-          </a>
-          , cropped with the sky removed. The original and this version are both{" "}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-4">CC BY-SA 4.0</a>.
-        </p>
       </div>
     </footer>
   );

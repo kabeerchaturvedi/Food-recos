@@ -29,10 +29,10 @@ The repository's Pages source must be set to **GitHub Actions**.
 ## Structure
 
 ```
-public/         The Hawa Mahal photo
 src/
   app/          Pages, layout, and design tokens (globals.css)
   components/   Ranked list, map, dish board, Old City walk, header, saved trail
+  images/       The Jaipur photos at the top of the homepage
   data/         Guide mentions (mentions.json) and hand-written details (jaipur.ts)
   lib/          Data access (food.ts), scoring, dish categories, the map, and the saved trail
   types/        Data model (food.ts)
@@ -57,9 +57,3 @@ a source. `npm test` checks both.
 
 The map in `src/lib/city-map.ts` is drawn by hand and places neighbourhoods, not exact addresses. A new area
 needs an entry in `NEIGHBOURHOODS` to get a pin.
-
-## Credits
-
-Hawa Mahal photo: [East facade, July 2022](https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg)
-by Chainwit., cropped with the sky removed. The original and `public/hawa-mahal.webp` are both
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

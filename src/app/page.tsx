@@ -1,18 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { DebatedList } from "@/components/debated-list";
 import { DishBoard } from "@/components/dish-board";
+import { JaipurPhotos } from "@/components/jaipur-photos";
 import { Ranking } from "@/components/ranking";
 import { getDebated, getGuideCount, getMustTries, getRankedPlaces } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
-import hawaMahal from "../../public/hawa-mahal.webp";
 
 export default function Home() {
   const places = getRankedPlaces();
   return (
     <>
       <section className="flow-root overflow-clip bg-emerald text-white">
-        <div className="shell flex flex-col items-center gap-5 pt-8 text-center lg:pt-10">
+        <div className="shell flex flex-col items-center gap-5 pt-8 pb-10 text-center lg:pt-10 lg:pb-14">
           <h1 className="headline text-[56px] sm:text-[80px] lg:text-[112px]">Where to eat in Jaipur</h1>
           <p className="max-w-130 text-lg text-pretty text-emerald-soft lg:text-xl">
             {places.length} places, ranked by what {getGuideCount()} food guides and a few Reddit regulars agree on.
@@ -24,13 +23,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        {/* Wider than a phone's screen on purpose, so the domes stay large. */}
-        <Image
-          src={hawaMahal}
-          alt="The pink sandstone front of Hawa Mahal, with its rows of latticed windows"
-          preload
-          className="relative left-1/2 mt-8 w-140 max-w-none -translate-x-1/2 sm:w-full sm:max-w-275 lg:-mb-40"
-        />
+        <JaipurPhotos />
       </section>
 
       <section id="list" aria-labelledby="list-title" className="shell scroll-mt-4 py-12 lg:py-16">
