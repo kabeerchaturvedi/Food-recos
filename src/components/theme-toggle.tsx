@@ -3,12 +3,11 @@
 import { Icon } from "@/components/icon";
 import { THEME_KEY } from "@/lib/theme";
 
-/** Follows the device until the visitor picks a theme. */
+/** Light until the visitor picks dark. */
 export function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;
-    const isDark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = isDark ? "light" : "dark";
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try {
       localStorage.setItem(THEME_KEY, root.dataset.theme);
     } catch {

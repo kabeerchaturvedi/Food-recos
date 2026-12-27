@@ -12,28 +12,22 @@ import palaceWindow from "@/images/jaipur/palace-window.webp";
 import pinkArch from "@/images/jaipur/pink-arch.webp";
 import roseGate from "@/images/jaipur/rose-gate.webp";
 
-/** A phone shows the first six. */
+/** The order they had in the collage, three to a row. */
 const PHOTOS = [
-  { src: cityPalace, alt: "City Palace seen through an arch" },
-  { src: hawaMahal, alt: "Latticed windows of Hawa Mahal" },
-  { src: roseGate, alt: "Gate painted with pink petals" },
-  { src: greenGate, alt: "Green gate with a carved wooden door" },
-  { src: paintedArches, alt: "A row of painted arches" },
-  { src: pinkArch, alt: "Pink archway with white floral patterns" },
-  { src: palaceWindow, alt: "Palace front framed by a scalloped arch" },
-  { src: lotusGate, alt: "Gate patterned with lotus petals" },
-  { src: floralArch, alt: "Arch covered in painted vines" },
-  { src: mirrorWall, alt: "Wall of mirror and gold work" },
-  { src: chandelier, alt: "Crystal chandelier in a painted hall" },
-  { src: courtyard, alt: "Yellow courtyard seen through an arch" },
+  cityPalace, hawaMahal, palaceWindow,
+  lotusGate, paintedArches, greenGate,
+  pinkArch, roseGate, floralArch,
+  mirrorWall, chandelier, courtyard,
 ];
 
+/** A backdrop that fills its positioned parent, dimmed behind the text in the middle. */
 export function JaipurPhotos() {
   return (
-    <div className="grid grid-cols-3 md:grid-cols-6">
-      {PHOTOS.map(({ src, alt }, i) => (
-        <Image key={alt} src={src} alt={alt} preload={i < 6} className={`h-auto w-full ${i < 6 ? "" : "max-md:hidden"}`} />
+    <div className="absolute inset-0 -z-10 grid grid-cols-3 grid-rows-4 md:grid-cols-6 md:grid-rows-2">
+      {PHOTOS.map((photo) => (
+        <Image key={photo.src} src={photo} alt="" preload className="size-full min-h-0 object-cover" />
       ))}
+      <div className="absolute inset-0 bg-linear-to-b from-black/25 via-black/75 to-black/25 md:bg-radial md:from-black/80 md:via-black/65 md:to-black/15" />
     </div>
   );
 }

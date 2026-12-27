@@ -10,20 +10,20 @@ export default function Home() {
   const places = getRankedPlaces();
   return (
     <>
-      <section className="flow-root overflow-clip bg-emerald text-white">
-        <div className="shell flex flex-col items-center gap-5 pt-8 pb-10 text-center lg:pt-10 lg:pb-14">
+      <section className="relative isolate grid min-h-[max(165vw,600px)] place-items-center bg-emerald text-white md:min-h-[max(42vw,600px)]">
+        <JaipurPhotos />
+        <div className="shell flex flex-col items-center gap-5 py-12 text-center">
           <h1 className="headline text-[56px] sm:text-[80px] lg:text-[112px]">Where to eat in Jaipur</h1>
-          <p className="max-w-130 text-lg text-pretty text-emerald-soft lg:text-xl">
+          <p className="max-w-130 text-lg text-pretty lg:text-xl">
             {places.length} places, ranked by what {getGuideCount()} food guides and a few Reddit regulars agree on.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="#list" className="rounded-full bg-marigold px-6 py-3.5 font-extrabold text-coal hover:bg-white">See the list</Link>
-            <Link href={GUIDE_HREF} className="rounded-full border-[1.5px] border-emerald-line px-6 py-3 font-bold hover:border-white">
+            <Link href={GUIDE_HREF} className="rounded-full border-[1.5px] border-white px-6 py-3 font-bold hover:bg-white hover:text-coal">
               Walk the Old City
             </Link>
           </div>
         </div>
-        <JaipurPhotos />
       </section>
 
       <section id="list" aria-labelledby="list-title" className="shell scroll-mt-4 py-12 lg:py-16">
