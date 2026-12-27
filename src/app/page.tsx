@@ -1,81 +1,63 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CravingHero } from "@/components/craving-hero";
-import { DishCard } from "@/components/dish-card";
-import { HiddenGems } from "@/components/hidden-gems";
-import { Icon } from "@/components/icon";
-import { Marquee } from "@/components/marquee";
-import { PlaceCard } from "@/components/place-card";
-import { SectionHeading } from "@/components/section-heading";
-import { TrailCard } from "@/components/trail-card";
-import { getCravings, getGems, getGuideCount, getMustTries, getOpenings, getTrails } from "@/lib/food";
+import { DebatedList } from "@/components/debated-list";
+import { DishBoard } from "@/components/dish-board";
+import { Ranking } from "@/components/ranking";
+import { getDebated, getGuideCount, getMustTries, getRankedPlaces } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
-
-const ASIDE = "max-w-md text-body-md text-pretty text-on-surface-variant";
+import kachori from "../../public/kachori.webp";
 
 export default function Home() {
+  const places = getRankedPlaces();
   return (
     <>
-      <section id="cravings" className="shell py-8 lg:py-16">
-        <CravingHero cravings={getCravings()}>
-          <span className="inline-flex items-center gap-1 self-start rounded-full bg-surface-variant px-4 py-1 text-label-sm text-on-surface-variant">
-            <Icon name="verified" className="size-3.5 text-accent" />
-            Zero paid listings · Drawn from {getGuideCount()} food guides
-          </span>
-          <h1 className="font-display text-display-lg-mobile text-balance lg:text-display-lg">Eat Jaipur Like You Live Here.</h1>
-          <p className="max-w-prose text-body-lg text-pretty text-on-surface-variant">
-            Skip the discount coupons. Pick what you are craving right now to jump straight to the Pink City&apos;s sharpest kadhais,
-            kulhad stalls, and courtyard kitchens.
-          </p>
-        </CravingHero>
-      </section>
-
-      <Marquee />
-
-      <section aria-labelledby="must-tries" className="shell reveal py-8 lg:py-16">
-        <SectionHeading id="must-tries" eyebrow="Most agreed on" title="Jaipur Must-Tries">
-          <p className={ASIDE}>
-            Each score out of 10 combines every guide that names the dish there. One rave isn&apos;t enough to rank high.
-          </p>
-        </SectionHeading>
-        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {getMustTries().map((dish) => (
-            <DishCard key={dish.id} dish={dish} />
-          ))}
-        </div>
-      </section>
-
-      <div className="border-y border-outline-variant bg-surface-low">
-        <section id="trending" aria-labelledby="trending-title" className="shell reveal py-8 lg:py-16">
-          <SectionHeading id="trending-title" eyebrow="New & notable" title="Trending Openings in Jaipur">
-            <p className={ASIDE}>Rajasthani dining rooms, all-day coffee, and Kashmiri classics that food writers picked out in 2026.</p>
-          </SectionHeading>
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-            {getOpenings().map((pick) => (
-              <PlaceCard key={pick.place.id} pick={pick} />
-            ))}
+      <section className="flow-root overflow-clip bg-emerald text-white">
+        <div className="shell relative pt-10 pb-16 max-md:pb-0 lg:pt-20 lg:pb-28">
+          <div className="relative z-10 flex max-w-155 flex-col gap-6">
+            <h1 className="headline text-[38px] sm:text-[56px] lg:text-[72px]">{getGuideCount()} food guides, one Jaipur list</h1>
+            <p className="max-w-120 text-lg text-pretty text-emerald-soft lg:text-xl">
+              {places.length} places, ranked by how many guides and Reddit users recommend them, so one glowing review can&apos;t buy the top spot.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="#list" className="rounded-full bg-marigold px-6 py-3.5 font-bold text-ink hover:bg-white">See the ranking</Link>
+              <Link href={GUIDE_HREF} className="rounded-full border-[1.5px] border-emerald-line px-6 py-3 font-semibold hover:border-white">
+                Walk the Old City
+              </Link>
+            </div>
           </div>
-        </section>
-      </div>
-
-      <section aria-labelledby="trails" className="shell reveal py-8 lg:py-16">
-        <SectionHeading id="trails" eyebrow="On foot" title="Neighborhood Food Trails">
-          <Link href={GUIDE_HREF} className="inline-flex items-center gap-1 text-label-lg text-primary hover:underline">
-            Open Full Old City Guide <Icon name="arrow_forward" className="size-4" />
-          </Link>
-        </SectionHeading>
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {getTrails().map((trail) => (
-            <TrailCard key={trail.slug} trail={trail} />
-          ))}
+          <Image
+            src={kachori}
+            alt="A pyaaz kachori, broken open to show the onion filling"
+            preload
+            sizes="(min-width: 768px) 620px, 440px"
+            className="roll-on-scroll max-md:mx-auto max-md:-mb-32 max-md:mt-10 max-md:w-110 max-md:max-w-none max-md:-translate-x-6 md:absolute md:top-6 md:-right-32 md:w-120 lg:top-0 lg:w-150"
+          />
         </div>
       </section>
 
-      <div className="border-t border-outline-variant">
-        <section id="hidden-gems" aria-labelledby="gems-title" className="shell reveal py-8 lg:py-16">
-          <SectionHeading id="gems-title" eyebrow="Local stalwarts" title="Hidden Gems & Morning Rituals" />
-          <HiddenGems {...getGems()} />
-        </section>
-      </div>
+      <section id="list" aria-labelledby="list-title" className="shell scroll-mt-4 py-12 lg:py-16">
+        <h2 id="list-title" className="headline text-[32px] lg:text-[44px]">The list</h2>
+        <p className="mt-2 mb-6 text-lg text-muted">Scores run from 0 to 10 and climb as more people agree. Tap a place to see who recommends it.</p>
+        <Ranking places={places} />
+      </section>
+
+      <section id="dishes" aria-labelledby="dishes-title" className="bg-marigold">
+        <div className="shell py-14 lg:py-20">
+          <h2 id="dishes-title" className="headline mb-10 max-w-200 text-[38px] lg:text-[64px]">Eight dishes to eat before you leave</h2>
+          <DishBoard dishes={getMustTries()} />
+        </div>
+      </section>
+
+      <section aria-labelledby="debated" className="shell py-14 lg:py-20">
+        <div className="mb-8 flex max-w-160 flex-col gap-3">
+          <h2 id="debated" className="headline text-[32px] lg:text-[44px]">Loved by guides, debated locally</h2>
+          <p className="text-lg text-pretty text-muted">
+            Food guides recommend these seven, but a Jaipur regular left disappointed. It&apos;s one person&apos;s view from 2024, so
+            things may have changed.
+          </p>
+        </div>
+        <DebatedList entries={getDebated()} />
+      </section>
     </>
   );
 }

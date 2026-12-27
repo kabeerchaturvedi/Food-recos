@@ -1,42 +1,41 @@
 import Link from "next/link";
-import { Icon } from "@/components/icon";
-import { JaipurClock } from "@/components/jaipur-clock";
-import { SiteNav } from "@/components/site-nav";
 import { TrailDrawer } from "@/components/trail-drawer";
+import { getGuideCount, getRedditUserCount } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface">
-      <div className="shell flex items-center justify-between gap-6 py-4">
-        <Link href="/" className="flex items-center gap-2 rounded-full">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-            <Icon name="restaurant" />
-          </span>
-          <span className="font-display text-headline-md whitespace-nowrap max-sm:text-title-lg">Kachori Club</span>
-        </Link>
-        <SiteNav guideHref={GUIDE_HREF} className="flex items-center gap-8 max-md:hidden" />
-        <div className="flex items-center gap-2">
-          <JaipurClock />
-          <TrailDrawer guideHref={GUIDE_HREF} />
-        </div>
+    <header className="bg-emerald text-white">
+      <div className="shell relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2 py-5 sm:gap-x-8">
+        <Link href="/" className="mr-auto font-display text-[19px] sm:text-[22px] font-extrabold tracking-tight">Kachori Club</Link>
+        <nav aria-label="Primary" className="flex gap-x-8 font-semibold max-sm:order-last max-sm:w-full">
+          <Link href="/#list" className="py-2 hover:underline hover:underline-offset-4">The list</Link>
+          <Link href="/#dishes" className="py-2 hover:underline hover:underline-offset-4">Dishes</Link>
+          <Link href={GUIDE_HREF} className="py-2 hover:underline hover:underline-offset-4">Old City walk</Link>
+        </nav>
+        <TrailDrawer guideHref={GUIDE_HREF} />
       </div>
-      <SiteNav guideHref={GUIDE_HREF} className="shell flex justify-between gap-4 overflow-x-auto pb-2 md:hidden" />
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-outline-variant bg-surface-low">
-      <div className="shell flex flex-col justify-between gap-4 py-8 sm:flex-row sm:items-center">
-        <div className="flex max-w-xl flex-col gap-1">
-          <span className="font-display text-title-lg">Kachori Club · Jaipur</span>
-          <span className="text-body-md text-on-surface-variant">
-            Independent Pink City food guide. Hours and prices come from published listings and can change, so check before you go.
-          </span>
+    <footer className="bg-emerald text-emerald-soft">
+      <div className="shell grid gap-8 py-12 md:grid-cols-2">
+        <div className="flex max-w-md flex-col gap-2">
+          <span className="font-display text-[22px] font-extrabold text-white">Kachori Club</span>
+          <p>
+            Drawn from {getGuideCount()} published food guides and the picks of {getRedditUserCount()} Reddit users. Nobody pays to be listed. Hours and prices can change, so check before you go.
+          </p>
         </div>
-        <span className="font-mono text-mono-sm text-on-surface-variant">OLD CITY · MI ROAD · C-SCHEME · CIVIL LINES</span>
+        <p className="max-w-md md:justify-self-end">
+          Kachori photo by{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori.jpg" target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            PabIoChocobar
+          </a>
+          , public domain (CC0), cut out from its background.
+        </p>
       </div>
     </footer>
   );

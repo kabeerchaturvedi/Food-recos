@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Mention } from "@/types/food";
-import { cravings, dishes, featuredGem, gems, openings, restaurants, trails } from "./jaipur.ts";
+import { debated, mustTries, newPlaces, oldCityStops, restaurants } from "./jaipur.ts";
 
 const mentions: Mention[] = JSON.parse(readFileSync(new URL("./mentions.json", import.meta.url), "utf8"));
 const named = (id: string) => {
@@ -14,13 +14,15 @@ test("every restaurant is named in at least one guide", () => {
   for (const { id } of restaurants) assert.ok(named(id)?.length, id);
 });
 
-test("every dish is named in at least one guide of its restaurant", () => {
-  for (const dish of dishes) assert.ok(named(dish.restaurantId)?.some((m) => m.dish === dish.name), dish.id);
+test("every must-try is recommended in at least one guide of its restaurant", () => {
+  for (const { restaurantId, dish } of mustTries) {
+    assert.ok(named(restaurantId)?.some((m) => m.dish === dish && m.sentiment > 0), `${restaurantId}: ${dish}`);
+  }
 });
 
 test("every pick points to a known restaurant", () => {
-  const picks = [...cravings, ...openings, ...gems, featuredGem, ...trails.flatMap((t) => t.stops)];
-  for (const { restaurantId } of picks) assert.ok(named(restaurantId), restaurantId);
+  const ids = [...[...debated, ...mustTries, ...oldCityStops].map((pick) => pick.restaurantId), ...newPlaces];
+  for (const id of ids) assert.ok(named(id), id);
 });
 
 test("hours and costs always have a source", () => {

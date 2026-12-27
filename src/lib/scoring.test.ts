@@ -1,17 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Review, ReviewSource } from "@/types/food";
-import { scoreReviews } from "./scoring.ts";
+import type { ReviewSource } from "@/types/food";
+import { type Opinion, scoreReviews } from "./scoring.ts";
 
-const review = (sentiment: number, source: ReviewSource = "reddit"): Review => ({
-  id: "r",
-  source,
-  url: "https://example.com",
-  restaurantId: "p",
-  dishId: null,
-  sentiment,
-  postedAt: "2026-01-01",
-});
+const review = (sentiment: number, source: ReviewSource = "reddit"): Opinion => ({ source, sentiment });
 
 test("no reviews means no score", () => {
   assert.equal(scoreReviews([]), null);
@@ -36,4 +28,10 @@ test("counts reviews by source", () => {
   const score = scoreReviews([review(1), review(1, "x"), review(0, "x")])!;
   assert.deepEqual(score.bySource, { reddit: 1, x: 2 });
   assert.equal(score.reviewCount, 3);
+});
+
+test("a lighter opinion moves the score less", () => {
+  const full = scoreReviews([review(1)])!;
+  const half = scoreReviews([{ ...review(1), weight: 0.5 }])!;
+  assert.ok(half.value < full.value && half.value > 5);
 });
