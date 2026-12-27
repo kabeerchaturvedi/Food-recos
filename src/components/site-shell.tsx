@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TrailDrawer } from "@/components/trail-drawer";
-import { getGuideCount } from "@/lib/food";
+import { getGuideCount, getRedditUserCount } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
 
 export function SiteHeader() {
@@ -26,7 +26,7 @@ export function SiteFooter() {
         <div className="flex max-w-md flex-col gap-2">
           <span className="font-display text-[22px] font-extrabold text-white">Kachori Club</span>
           <p>
-            Drawn from {getGuideCount()} published food guides. Nobody pays to be listed. Hours and prices can change, so check before you go.
+            Drawn from {getGuideCount()} published food guides and the picks of {getRedditUserCount()} Reddit users. Nobody pays to be listed. Hours and prices can change, so check before you go.
           </p>
         </div>
         <p className="max-w-md md:justify-self-end">

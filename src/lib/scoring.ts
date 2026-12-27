@@ -4,6 +4,8 @@ export interface Opinion {
   source: ReviewSource;
   /** From -1 (hated it) to 1 (loved it). */
   sentiment: number;
+  /** How much it counts, 1 unless told otherwise. */
+  weight?: number;
 }
 
 /**
@@ -21,12 +23,14 @@ export function scoreReviews(reviews: Opinion[]): Score | null {
 
   const bySource: Score["bySource"] = {};
   let total = 0;
-  for (const { source, sentiment } of reviews) {
-    total += Math.min(1, Math.max(-1, sentiment));
+  let weights = 0;
+  for (const { source, sentiment, weight = 1 } of reviews) {
+    total += Math.min(1, Math.max(-1, sentiment)) * weight;
+    weights += weight;
     bySource[source] = (bySource[source] ?? 0) + 1;
   }
 
-  const mean = total / (reviews.length + PRIOR_REVIEWS);
+  const mean = total / (weights + PRIOR_REVIEWS);
   return {
     value: Math.round((mean + 1) * 50) / 10,
     reviewCount: reviews.length,

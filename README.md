@@ -1,6 +1,6 @@
 # Food-recos
 
-Recommends dishes and restaurants in Jaipur, ranked by what published food guides say about them.
+Recommends dishes and restaurants in Jaipur, ranked by what food guides and Reddit users say about them.
 
 The site is called **Kachori Club**. It ranks places on a list and a map, and has a
 walking guide to the Old City.
@@ -35,18 +35,19 @@ src/
 
 ## How the ranking works
 
-- A **mention** is one guide naming one place, and usually a dish there, with a sentiment from -1 to 1.
+- A **mention** is one guide or Reddit user naming one place, and usually a dish there, with a sentiment from -1 to 1.
   Mentions are imported, never edited by hand.
-- Each **guide** gets one vote per place, however many posts or dishes it covers. A guide is a website.
+- Each **voice** gets one vote per place, however many posts or dishes it covers. A voice is one website or one
+  Reddit user.
 - The **score** runs from 0 to 10. It starts from five neutral votes, so a place with one rave doesn't
-  outrank one that many guides like.
-- Second-hand praise ("I heard it's good") counts for half. Reddit comments and cafés' own websites don't
-  count at all.
+  outrank one that many people like.
+- Second-hand praise ("I heard it's good") counts for half. A café's own website doesn't count.
+- Places that nobody recommends are left off, and so are stalls whose name nobody gave.
 
 ## Adding places
 
-Every place in `mentions.json` appears on the list. Hours, prices, must-try dishes and walk stops are written
-by hand in `src/data/jaipur.ts`. Each place there must be named in at least one guide, and hours or prices need
+Every recommended place in `mentions.json` appears on the list. Hours, prices, must-try dishes and walk stops are written
+by hand in `src/data/jaipur.ts`. Each place there must be named in at least one mention, and hours or prices need
 a source. `npm test` checks both.
 
 The map in `src/lib/city-map.ts` is drawn by hand and places neighbourhoods, not exact addresses. A new area

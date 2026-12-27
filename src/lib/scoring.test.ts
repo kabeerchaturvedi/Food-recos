@@ -29,3 +29,9 @@ test("counts reviews by source", () => {
   assert.deepEqual(score.bySource, { reddit: 1, x: 2 });
   assert.equal(score.reviewCount, 3);
 });
+
+test("a lighter opinion moves the score less", () => {
+  const full = scoreReviews([review(1)])!;
+  const half = scoreReviews([{ ...review(1), weight: 0.5 }])!;
+  assert.ok(half.value < full.value && half.value > 5);
+});

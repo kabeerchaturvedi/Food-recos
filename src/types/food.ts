@@ -57,19 +57,22 @@ export interface TrailStop {
   tip: string;
 }
 
-/** One guide mentioning one place, as imported by scripts/import-mentions.mjs. */
+/** One guide or person mentioning one place, as imported by scripts/import-mentions.mjs. */
 export interface Mention {
   place: string;
   area: string;
   dish: string | null;
   /** From -1 (hated it) to 1 (loved it). */
   sentiment: number;
-  /** The site it was published on. Several posts on one site count as one guide. */
-  guide: string;
+  /** True when the writer is passing on what others say. */
+  secondHand: boolean;
+  /** Who said it: a guide's website, or one Reddit user. Everything a voice says about a place is one vote. */
+  voice: string;
   source: ReviewSource;
-  url: string;
-  /** ISO date. */
-  publishedAt: string;
+  /** Null for Reddit comments that were pasted without a link. */
+  url: string | null;
+  /** ISO date, or null when unknown. */
+  publishedAt: string | null;
 }
 
 /** The cumulative opinion of one place. Derived, never stored by hand. */

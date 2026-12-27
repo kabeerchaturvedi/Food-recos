@@ -13,7 +13,7 @@ export function DebatedList({ entries }: { entries: ReturnType<typeof getDebated
               <p className="text-muted"><em>{place.area}</em></p>
             </div>
             <p className="text-pretty">
-              <strong className="text-score-high">Guides, up to {place.guides[0].year}:</strong> {praise}
+              <strong className="text-score-high">Guides, up to {place.fans.find((fan) => fan.isGuide)?.year}:</strong> {praise}
             </p>
             <p className="text-pretty">
               <a href={criticismUrl} target="_blank" rel="noreferrer" className="font-bold text-new underline underline-offset-4">A local, 2024</a>

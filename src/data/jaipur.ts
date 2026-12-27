@@ -120,14 +120,14 @@ export const mustTries: MustTry[] = [
   { restaurantId: "lmb", dish: "Ghewar", reason: "Honeycomb disc of fried batter, soaked in syrup." },
   { restaurantId: "samrat", dish: "Samosa", reason: "A breakfast order here, with hot jalebi on the side." },
   { restaurantId: "pandit-kulfi", dish: "Kulfi", reason: "Dense frozen milk, a short walk from Hawa Mahal." },
-  { restaurantId: "gulab-ji", dish: "Masala chai", reason: "One kind of tea, poured from early morning." },
+  { restaurantId: "gulab-ji", dish: "Chai", reason: "One kind of tea, poured from early morning." },
 ];
 
 /** Opened recently, according to guides that covered them as new in 2026. */
 export const newPlaces: Restaurant["id"][] = ["sawai", "nola", "chor-bizarre"];
 
-/** Left off the list: a local says KaCoBa has closed, although one guide still includes it. */
-export const possiblyClosed = ["KaCoBa"];
+/** Left off the list, because a Reddit user says they have closed. One guide still includes KaCoBa. */
+export const possiblyClosed = ["KaCoBa", "Cafe Cuba"];
 
 /**
  * Places the guides recommend but a local reviewer was let down by. The reviews

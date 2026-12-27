@@ -16,7 +16,7 @@ export default function Home() {
           <div className="relative z-10 flex max-w-155 flex-col gap-6">
             <h1 className="headline text-[38px] sm:text-[56px] lg:text-[72px]">{getGuideCount()} food guides, one Jaipur list</h1>
             <p className="max-w-120 text-lg text-pretty text-emerald-soft lg:text-xl">
-              {places.length} places, ranked by how many guides recommend them and how much they liked them, so one glowing review can&apos;t buy the top spot.
+              {places.length} places, ranked by how many guides and Reddit users recommend them, so one glowing review can&apos;t buy the top spot.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="#list" className="rounded-full bg-marigold px-6 py-3.5 font-bold text-ink hover:bg-white">See the ranking</Link>
@@ -37,7 +37,7 @@ export default function Home() {
 
       <section id="list" aria-labelledby="list-title" className="shell scroll-mt-4 py-12 lg:py-16">
         <h2 id="list-title" className="headline text-[32px] lg:text-[44px]">The list</h2>
-        <p className="mt-2 mb-6 text-lg text-muted">Scores run from 0 to 10 and climb as more guides agree. Tap a place to see who recommends it.</p>
+        <p className="mt-2 mb-6 text-lg text-muted">Scores run from 0 to 10 and climb as more people agree. Tap a place to see who recommends it.</p>
         <Ranking places={places} />
       </section>
 

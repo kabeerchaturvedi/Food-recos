@@ -8,7 +8,7 @@ const body = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: [
 
 export const metadata: Metadata = {
   title: { default: "Kachori Club: where to eat in Jaipur", template: "%s | Kachori Club" },
-  description: "Jaipur's restaurants, street food and cafés, ranked by how many food guides recommend them.",
+  description: "Jaipur's restaurants, street food and cafés, ranked by how many food guides and Reddit users recommend them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

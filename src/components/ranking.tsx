@@ -7,8 +7,8 @@ import { SaveButton } from "@/components/save-button";
 import { Score } from "@/components/score";
 import { CATEGORIES, isIn, type CategoryId } from "@/lib/categories";
 import { NEIGHBOURHOODS, type NeighbourhoodId } from "@/lib/city-map";
-import type { Place } from "@/lib/food";
-import { guides, joinFacts, rupeesForTwo } from "@/lib/format";
+import type { Place, Voice } from "@/lib/food";
+import { joinFacts, recommend, rupeesForTwo } from "@/lib/format";
 import { mapsUrl } from "@/lib/maps";
 
 const PAGE = 12;
@@ -96,7 +96,7 @@ export function Ranking({ places }: { places: Place[] }) {
           </ol>
           {found.length === 0 && (
             <div className="border-t border-line py-10">
-              <p className="text-lg">No guide mentions that yet.</p>
+              <p className="text-lg">Nobody recommends that yet.</p>
               <button type="button" onClick={reset} className="mt-2 font-semibold text-emerald underline underline-offset-4">Clear the filters</button>
             </div>
           )}
@@ -189,7 +189,7 @@ function Row({ place, rank, category, onHover }: {
             {dishes.length > 0 && ` · ${dishes.slice(0, 3).join(", ")}`}
           </p>
         </div>
-        <span className="text-sm whitespace-nowrap text-muted tabular-nums max-sm:hidden">{guides(place.guides.length)}</span>
+        <span className="text-sm whitespace-nowrap text-muted tabular-nums max-sm:hidden">{recommend(place.fans.length)}</span>
         <SaveButton spot={place} className="relative z-10" />
       </div>
 
@@ -204,15 +204,8 @@ function Row({ place, rank, category, onHover }: {
               )}
             </p>
           )}
-          <p>
-            <strong>Recommended by </strong>
-            {place.guides.map(({ name, url, year }, i) => (
-              <span key={name}>
-                {i > 0 && ", "}
-                <a href={url} target="_blank" rel="noreferrer" className="underline decoration-emerald-line underline-offset-4 hover:decoration-2">{name}</a> ({year})
-              </span>
-            ))}
-          </p>
+          <p><strong>Recommended by </strong><Voices voices={place.fans} /></p>
+          {place.critics.length > 0 && <p><strong>Less keen: </strong><Voices voices={place.critics} /></p>}
           <a href={mapsUrl({ ...place, googlePlaceId: details?.googlePlaceId })} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start font-semibold text-emerald underline underline-offset-4">
             Open in Google Maps <Icon name="open_in_new" className="size-4" />
           </a>
@@ -221,3 +214,14 @@ function Row({ place, rank, category, onHover }: {
     </li>
   );
 }
+
+const Voices = ({ voices }: { voices: Voice[] }) =>
+  voices.map(({ name, url, year }, i) => (
+    <span key={i}>
+      {i > 0 && ", "}
+      {url ? (
+        <a href={url} target="_blank" rel="noreferrer" className="underline decoration-emerald-line underline-offset-4 hover:decoration-2">{name}</a>
+      ) : name}
+      {year && ` (${year})`}
+    </span>
+  ));

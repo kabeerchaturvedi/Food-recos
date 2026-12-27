@@ -91,7 +91,7 @@ export const LAKE = shape([[26.949, 75.843], [26.952, 75.852], [26.96, 75.853], 
  */
 export const NEIGHBOURHOODS = [
   { id: "johari-bazaar", name: "Johari Bazaar", at: [26.9185, 75.828], areas: ["Johari Bazaar", "Gopalji Ka Rasta", "Sanganeri Gate"] },
-  { id: "chaura-rasta", name: "Chaura Rasta", wideOnly: true, labelAbove: true, at: [26.918, 75.8205], areas: ["Chaura Rasta", "Bapu Bazaar"] },
+  { id: "chaura-rasta", name: "Chaura Rasta", wideOnly: true, labelAbove: true, at: [26.918, 75.8205], areas: ["Chaura Rasta", "Bapu Bazaar", "Nehru Bazaar"] },
   { id: "chandpole", name: "Chandpole", wideOnly: true, labelAbove: true, at: [26.9235, 75.8135], areas: ["Chandpole", "Kishanpol"] },
   { id: "city-palace", name: "City Palace", labelAbove: true, at: [26.9275, 75.8245], areas: ["City Palace", "Near Hawa Mahal", "Opposite Hawa Mahal", "Near Govind Dev Ji", "Badi Chopad"] },
   { id: "mi-road", name: "MI Road", at: [26.9165, 75.8095], areas: ["MI Road"] },
