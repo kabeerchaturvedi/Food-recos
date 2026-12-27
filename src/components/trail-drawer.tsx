@@ -7,7 +7,7 @@ import { walkingRouteUrl } from "@/lib/maps";
 import { toggleSpot, useSavedTrail } from "@/lib/saved-trail";
 
 const CTA =
-  "inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-3 font-semibold text-white hover:underline";
+  "inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-paper hover:underline";
 
 export function TrailDrawer({ guideHref }: { guideHref: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -22,7 +22,7 @@ export function TrailDrawer({ guideHref }: { guideHref: string }) {
         className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-emerald-line bg-emerald px-4 font-semibold whitespace-nowrap hover:border-white"
       >
         <Icon name="bookmark" className="size-4.5" />
-        <span className="tabular-nums">Saved ({spots.length})</span>
+        <span className="tabular-nums"><span className="max-sm:sr-only">Saved </span>({spots.length})</span>
       </button>
 
       <dialog
@@ -30,7 +30,7 @@ export function TrailDrawer({ guideHref }: { guideHref: string }) {
         aria-labelledby="trail-title"
         // The dialog's own padding is zero, so a click that lands on it is on the backdrop.
         onClick={(event) => event.target === event.currentTarget && close()}
-        className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white text-ink backdrop:bg-ink/50"
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-paper text-ink backdrop:bg-black/60"
       >
         <div className="flex min-h-full flex-col justify-between gap-6 p-8">
           <div className="flex flex-col gap-6">
@@ -43,7 +43,7 @@ export function TrailDrawer({ guideHref }: { guideHref: string }) {
                 type="button"
                 onClick={close}
                 aria-label="Close trail"
-                className="grid size-11 place-items-center rounded-full bg-wash hover:bg-emerald-soft"
+                className="grid size-11 place-items-center rounded-full bg-wash hover:bg-line"
               >
                 <Icon name="close" />
               </button>

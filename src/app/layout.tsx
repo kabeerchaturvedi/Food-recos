@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import { DM_Sans, Syne } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { THEME_SCRIPT } from "@/lib/theme";
+import { SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 const display = Syne({ variable: "--font-syne", subsets: ["latin"], weight: ["700", "800"] });
-const body = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "600", "700"], style: ["normal", "italic"] });
+const body = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: ["400", "600", "700", "800"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: { default: "Kachori Club: where to eat in Jaipur", template: "%s | Kachori Club" },
+  title: { default: `${SITE_NAME}: where to eat in Jaipur`, template: `%s | ${SITE_NAME}` },
   description: "Jaipur's restaurants, street food and cafés, ranked by how many food guides and Reddit users recommend them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col bg-white font-sans text-base text-ink">
+    <html lang="en" className={`${display.variable} ${body.variable} antialiased`} suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col bg-paper font-sans text-[17px] leading-normal text-ink">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

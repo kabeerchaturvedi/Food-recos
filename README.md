@@ -2,7 +2,7 @@
 
 Recommends dishes and restaurants in Jaipur, ranked by what food guides and Reddit users say about them.
 
-The site is called **Kachori Club**. It ranks places on a list and a map, and has a
+The site is called **Chaupar**. It ranks places on a list and a map, and has a
 walking guide to the Old City.
 
 ## Run it
@@ -29,7 +29,7 @@ The repository's Pages source must be set to **GitHub Actions**.
 ## Structure
 
 ```
-public/         The kachori photo
+public/         The Hawa Mahal photo
 src/
   app/          Pages, layout, and design tokens (globals.css)
   components/   Ranked list, map, dish board, Old City walk, header, saved trail
@@ -60,5 +60,6 @@ needs an entry in `NEIGHBOURHOODS` to get a pin.
 
 ## Credits
 
-Kachori photo: [Jodhpuri Kanda(Pyaaz) Kachori](https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori.jpg)
-by PabIoChocobar, CC0, with the background removed and the colours brightened.
+Hawa Mahal photo: [East facade, July 2022](https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg)
+by Chainwit., cropped with the sky removed. The original and `public/hawa-mahal.webp` are both
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
