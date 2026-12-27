@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #3d0f1c;
+  --color-rose: #eb9a8c;
+  --color-marigold: #f5b01f;
+  --color-chilli: #b3261e;
+}
+
+@theme inline {
+  --font-sans: var(--font-mukta);
+  --font-display: var(--font-rozha);
+}
+
+@utility arch {
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+}
