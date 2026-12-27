@@ -1,114 +1,58 @@
 @import "tailwindcss";
 
-/* Tokens from the Kachori Club design system. */
+/* Emerald, marigold and pink sandstone from the Kachori Club brand. */
 @theme {
-  --color-accent: #e07a22;
-  --color-primary: #003b1b;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #14532d;
-  --color-on-primary-container: #87c695;
-  --color-secondary: #954a00;
-  --color-error: #ba1a1a;
-  --color-surface: #fbf9f5;
-  --color-surface-lowest: #ffffff;
-  --color-surface-low: #f5f3ef;
-  --color-surface-container: #efeeea;
-  --color-surface-variant: #dce5da;
-  --color-on-surface: #1b1c1a;
-  --color-on-surface-variant: #404941;
-  --color-outline-variant: #c0c9be;
-  --color-inverse-surface: #30312e;
+  --color-emerald: #003b1b;
+  --color-emerald-soft: #cfe3d3;
+  --color-emerald-line: #6d9a7c;
+  --color-marigold: #f0913a;
+  --color-marigold-deep: #d9761f;
+  --color-ink: #17251c;
+  --color-muted: #55635a;
+  --color-line: #dfe6df;
+  --color-wash: #f1f5f0;
+  --color-new: #b3261e;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* Score bubbles. The number is always shown, so colour is never the only cue. */
+  --color-score-high: #1f7a45;
+  --color-score-mid: #4c7f2c;
+  --color-score-low: #f2b661;
 
-  --text-display-lg: 56px;
-  --text-display-lg--line-height: 60px;
-  --text-display-lg--letter-spacing: -1.5px;
-  --text-display-lg--font-weight: 800;
-  --text-display-lg-mobile: 32px;
-  --text-display-lg-mobile--line-height: 36px;
-  --text-display-lg-mobile--letter-spacing: -0.75px;
-  --text-display-lg-mobile--font-weight: 800;
-  --text-display-md: 42px;
-  --text-display-md--line-height: 48px;
-  --text-display-md--letter-spacing: -1px;
-  --text-display-md--font-weight: 700;
-  --text-display-md-mobile: 28px;
-  --text-display-md-mobile--line-height: 34px;
-  --text-display-md-mobile--letter-spacing: -0.5px;
-  --text-display-md-mobile--font-weight: 700;
-  --text-headline-lg: 34px;
-  --text-headline-lg--line-height: 40px;
-  --text-headline-lg--letter-spacing: -0.5px;
-  --text-headline-lg--font-weight: 700;
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 30px;
-  --text-headline-md--letter-spacing: -0.25px;
-  --text-headline-md--font-weight: 700;
-  --text-title-lg: 20px;
-  --text-title-lg--line-height: 28px;
-  --text-title-lg--font-weight: 700;
-  --text-title-md: 16px;
-  --text-title-md--line-height: 24px;
-  --text-title-md--font-weight: 600;
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
-  --text-body-md: 15px;
-  --text-body-md--line-height: 24px;
-  --text-label-lg: 14px;
-  --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.1px;
-  --text-label-lg--font-weight: 600;
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.2px;
-  --text-label-sm--font-weight: 600;
-  --text-mono-sm: 12px;
-  --text-mono-sm--line-height: 16px;
-  --text-mono-sm--letter-spacing: 0.25px;
+  --color-map-land: #eef0e6;
+  --color-map-park: #d3e3c6;
+  --color-map-water: #b9dbe6;
+  --color-map-wall: #f7cdb4;
+  --color-map-wall-edge: #d98a5f;
+  --color-map-bazaar: #fff4ea;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-roll: roll linear both;
 
-  --animate-enter: enter 420ms var(--ease-enter) both;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-float: float 4s ease-in-out infinite;
-
-  @keyframes enter {
-    from { opacity: 0; transform: translateY(18px); }
-  }
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    50% { transform: translateY(-5px); }
+  @keyframes roll {
+    from { rotate: -14deg; }
+    to { rotate: 96deg; }
   }
 }
 
 @theme inline {
   --font-display: var(--font-syne);
   --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-space-mono);
 }
 
 @layer base {
   html {
-    /* Clears the sticky header when jumping to a section. */
-    scroll-padding-top: 7rem;
+    scroll-behavior: smooth;
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--color-marigold);
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-on-surface);
+    background: var(--color-marigold);
+    color: var(--color-ink);
   }
 }
 
@@ -116,42 +60,39 @@
   margin-inline: auto;
   width: 100%;
   max-width: 1280px;
-  padding-inline: 16px;
+  padding-inline: 20px;
   @variant lg {
     padding-inline: 32px;
   }
 }
 
-/* A jharokha arch on a 16px base. Wrap it in a @container of the same width. */
-@utility arch {
-  border-radius: 50cqw 50cqw 16px 16px;
+/* Syne at full weight, for the few big headlines. */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
-@utility card-lift {
-  transition: transform 240ms var(--ease-standard), border-color 140ms var(--ease-standard), box-shadow 240ms var(--ease-standard);
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px -16px rgb(105 51 0 / 0.35);
-  }
-}
-
-/* Sections glide up as they scroll in. Browsers without scroll timelines just show them. */
-@utility reveal {
-  @supports (animation-timeline: view()) {
-    animation: enter linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
+/* The kachori rolls as the hero scrolls away. Browsers without scroll timelines show it still. */
+@utility roll-on-scroll {
+  rotate: -14deg;
+  @supports (animation-timeline: scroll()) {
+    animation: var(--animate-roll);
+    animation-timeline: scroll();
+    animation-range: 0 900px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   ::before,
   ::after {
     animation: none !important;
     transition: none !important;
-  }
-  .card-lift:hover {
-    transform: none;
   }
 }

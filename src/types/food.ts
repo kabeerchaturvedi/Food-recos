@@ -3,14 +3,10 @@
 export const REVIEW_SOURCES = ["reddit", "x", "google", "blog"] as const;
 export type ReviewSource = (typeof REVIEW_SOURCES)[number];
 
-export type Diet = "veg" | "egg" | "non-veg";
-export type SpiceLevel = 0 | 1 | 2 | 3;
-export type DishCategory = "snack" | "main" | "sweet" | "drink";
-export type BestTime = "morning" | "afternoon" | "evening" | "any";
+export type LatLng = [lat: number, lng: number];
 
 export interface Restaurant {
   id: string;
-  slug: string;
   name: string;
   /** Name used in src/data/mentions.json, when it differs from `name`. */
   mentionedAs?: string;
@@ -30,43 +26,12 @@ export interface Restaurant {
   googlePlaceId: string | null;
 }
 
-/** A dish as served at one restaurant. */
-export interface Dish {
-  id: string;
-  slug: string;
+/** One line on the dish board: a dish and the place guides send you to for it. */
+export interface MustTry {
   restaurantId: Restaurant["id"];
-  name: string;
-  category: DishCategory;
-  diet: Diet;
-  spice: SpiceLevel;
-  bestTime: BestTime;
-  /** Rupees. */
-  price: number | null;
+  dish: string;
   /** One line on why to order it. */
   reason: string;
-  photo: { src: string; alt: string; credit: string } | null;
-  scene: Scene;
-  /** Picked by hand for the must-tries section. */
-  mustTry: boolean;
-}
-
-/** Which illustration stands in until there is a photo. */
-export type Scene = "kachori" | "lassi" | "chaat" | "coffee" | "ghewar" | "curry" | "haveli" | "bazaar" | "jalebi" | "chai";
-
-export type TimeOfDay = "morning" | "afternoon" | "evening";
-
-/** One place on the homepage or on a trail, with what to order there. */
-export interface Pick {
-  restaurantId: Restaurant["id"];
-  /** What to order. Every item appears in at least one guide. */
-  order: string;
-  note: string;
-  scene: Scene;
-}
-
-export interface Craving extends Pick {
-  label: string;
-  badge: string;
 }
 
 /** A place where the guides and a local reviewer disagree. */
@@ -79,20 +44,17 @@ export interface Debated {
   criticismUrl: string;
 }
 
-export interface TrailStop extends Pick {
-  times: TimeOfDay[];
-  badge: string;
-  tip: string;
-}
+export type TimeOfDay = "morning" | "afternoon" | "evening";
 
-export interface Trail {
-  slug: string;
-  name: string;
-  summary: string;
-  /** Matches the start of `area` in the mentions, to count the places we know there. */
-  areas: string[];
-  /** Empty until the guide is written. */
-  stops: TrailStop[];
+export interface TrailStop {
+  restaurantId: Restaurant["id"];
+  /** Approximate, for drawing the walk on our own map. */
+  at: LatLng;
+  times: TimeOfDay[];
+  /** What to order. */
+  order: string;
+  note: string;
+  tip: string;
 }
 
 /** One guide mentioning one place, as imported by scripts/import-mentions.mjs. */
@@ -100,28 +62,17 @@ export interface Mention {
   place: string;
   area: string;
   dish: string | null;
+  /** From -1 (hated it) to 1 (loved it). */
   sentiment: number;
+  /** The site it was published on. Several posts on one site count as one guide. */
+  guide: string;
   source: ReviewSource;
   url: string;
+  /** ISO date. */
   publishedAt: string;
 }
 
-/** One person's opinion, about a restaurant or one dish there. */
-export interface Review {
-  id: string;
-  source: ReviewSource;
-  /** Link to the original post. */
-  url: string;
-  restaurantId: Restaurant["id"];
-  /** Null when the review is about the place in general. */
-  dishId: Dish["id"] | null;
-  /** From -1 (hated it) to 1 (loved it). */
-  sentiment: number;
-  /** ISO date. */
-  postedAt: string;
-}
-
-/** The cumulative opinion for one dish or restaurant. Derived, never stored by hand. */
+/** The cumulative opinion of one place. Derived, never stored by hand. */
 export interface Score {
   /** From 0 to 10. */
   value: number;

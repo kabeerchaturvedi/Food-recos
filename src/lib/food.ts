@@ -1,83 +1,101 @@
 import * as jaipur from "@/data/jaipur";
 import mentionsJson from "@/data/mentions.json";
+import { categoriesOf, type CategoryId } from "@/lib/categories";
+import { neighbourhoodOf, type NeighbourhoodId } from "@/lib/city-map";
 import { scoreReviews } from "@/lib/scoring";
-import type { Craving, Debated, Dish, Mention, Pick, Restaurant, Review, Score, Trail, TrailStop } from "@/types/food";
+import type { Debated, Mention, MustTry, Restaurant, TrailStop } from "@/types/food";
 
 /** The only module that knows where data comes from. */
 
-const mentions = mentionsJson as Mention[];
+const mentions = (mentionsJson as Mention[]).filter((m) => !jaipur.possiblyClosed.includes(m.place));
 
-/** A restaurant plus how many different guides name it. */
-export type Place = Restaurant & { guideCount: number };
-export type RankedDish = Dish & { restaurant: Place; score: Score | null };
-export type Featured<T extends Pick = Pick> = T & { place: Place };
-export type TrailSummary = Omit<Trail, "stops" | "areas"> & { stopCount: number; placeCount: number };
+export interface Place {
+  id: string;
+  name: string;
+  area: string;
+  neighbourhood: NeighbourhoodId | null;
+  score: number;
+  /** One link per guide, newest first. */
+  guides: { name: string; url: string; year: string }[];
+  /** Dishes a guide recommends here, the most recommended first. */
+  dishes: string[];
+  categories: CategoryId[];
+  isNew: boolean;
+  /** Hand-checked details, for the places we have them for. */
+  details: Pick<Restaurant, "costForTwo" | "hours" | "pureVeg" | "detailsUrl" | "googlePlaceId"> | null;
+}
 
-const mentionsOf = (restaurant: Restaurant) =>
-  mentions.filter((m) => m.place === (restaurant.mentionedAs ?? restaurant.name));
+const slug = (name: string) =>
+  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const withPlace = <T extends { restaurantId: Restaurant["id"] }>(pick: T): T & { place: Place } => ({
-  ...pick,
-  place: getPlace(pick.restaurantId),
-});
+function groupBy<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
+  const groups = new Map<string, T[]>();
+  for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
+  return groups;
+}
 
-const byScore = (a: { score: Score | null }, b: { score: Score | null }) =>
-  (b.score?.value ?? -1) - (a.score?.value ?? -1);
+const average = (numbers: number[]) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+
+/** How many separate guides recommend each dish. */
+function countDishes(rows: Mention[]): [dish: string, guides: number][] {
+  const liked = rows.filter((m) => m.dish !== null && m.sentiment > 0);
+  return [...groupBy(liked, (m) => m.dish!)]
+    .map(([dish, found]): [string, number] => [dish, new Set(found.map((m) => m.guide)).size])
+    .sort((a, b) => b[1] - a[1]);
+}
+
+function toPlace(mentionedAs: string, rows: Mention[]): Place {
+  const known = jaipur.restaurants.find((r) => (r.mentionedAs ?? r.name) === mentionedAs);
+  const area = known?.area ?? rows.find((m) => m.area !== "")?.area ?? "";
+  const byGuide = [...groupBy(rows, (m) => m.guide)];
+  const dishes = countDishes(rows).map(([dish]) => dish);
+  return {
+    id: known?.id ?? slug(mentionedAs),
+    name: known?.name ?? mentionedAs,
+    area,
+    neighbourhood: neighbourhoodOf(area),
+    // Each guide gets one vote, however many dishes or posts it covers.
+    score: scoreReviews(byGuide.map(([, found]) => ({ source: "blog", sentiment: average(found.map((m) => m.sentiment)) })))!.value,
+    guides: byGuide
+      .map(([name, found]) => {
+        const newest = found.reduce((a, b) => (b.publishedAt > a.publishedAt ? b : a));
+        return { name, url: newest.url, year: newest.publishedAt.slice(0, 4) };
+      })
+      .sort((a, b) => b.year.localeCompare(a.year)),
+    dishes,
+    categories: categoriesOf(dishes),
+    isNew: known !== undefined && jaipur.newPlaces.includes(known.id),
+    details: known ?? null,
+  };
+}
+
+const ranked = [...groupBy(mentions, (m) => m.place)]
+  .map(([name, rows]) => toPlace(name, rows))
+  .sort((a, b) => b.score - a.score || b.guides.length - a.guides.length || b.guides[0].year.localeCompare(a.guides[0].year) || a.name.localeCompare(b.name));
 
 function getPlace(id: Restaurant["id"]): Place {
-  const restaurant = jaipur.restaurants.find((r) => r.id === id);
-  if (!restaurant) throw new Error(`No restaurant with the id ${id}`);
-  return { ...restaurant, guideCount: new Set(mentionsOf(restaurant).map((m) => m.url)).size };
+  const place = ranked.find((p) => p.id === id);
+  if (!place) throw new Error(`No place with the id ${id}`);
+  return place;
 }
 
-function reviewsOf(dish: Dish, restaurant: Restaurant): Review[] {
-  return mentionsOf(restaurant)
-    .filter((m) => m.dish === dish.name)
-    .map((m) => ({
-      id: `${dish.id}:${m.url}`,
-      source: m.source,
-      url: m.url,
-      restaurantId: restaurant.id,
-      dishId: dish.id,
-      sentiment: m.sentiment,
-      postedAt: m.publishedAt,
-    }));
-}
+/** Every place, best first. */
+export const getRankedPlaces = (): Place[] => ranked;
 
-export function getMustTries(): RankedDish[] {
-  return jaipur.dishes
-    .filter((dish) => dish.mustTry)
-    .map((dish) => {
-      const restaurant = getPlace(dish.restaurantId);
-      return { ...dish, restaurant, score: scoreReviews(reviewsOf(dish, restaurant)) };
+export function getMustTries(): (MustTry & { place: Place; guideCount: number })[] {
+  return jaipur.mustTries
+    .map((pick) => {
+      const known = jaipur.restaurants.find((r) => r.id === pick.restaurantId)!;
+      const counts = new Map(countDishes(mentions.filter((m) => m.place === (known.mentionedAs ?? known.name))));
+      return { ...pick, place: getPlace(pick.restaurantId), guideCount: counts.get(pick.dish) ?? 0 };
     })
-    .sort(byScore);
+    .sort((a, b) => b.guideCount - a.guideCount);
 }
 
-export const getCravings = (): Featured<Craving>[] => jaipur.cravings.map(withPlace);
-export const getOpenings = (): Featured[] => jaipur.openings.map(withPlace);
-export const getGems = () => ({ featured: withPlace(jaipur.featuredGem), others: jaipur.gems.map(withPlace) });
+export const getDebated = (): (Debated & { place: Place })[] =>
+  jaipur.debated.map((entry) => ({ ...entry, place: getPlace(entry.restaurantId) }));
 
-/** Includes the year of the newest guide, so readers can weigh it against the review. */
-export function getDebated(): (Debated & { place: Place; latestGuide: string })[] {
-  return jaipur.debated.map((entry) => {
-    const pick = withPlace(entry);
-    const dates = mentionsOf(pick.place).map((m) => m.publishedAt).sort();
-    return { ...pick, latestGuide: dates[dates.length - 1].slice(0, 4) };
-  });
-}
+export const getOldCityStops = (): (TrailStop & { place: Place })[] =>
+  jaipur.oldCityStops.map((stop) => ({ ...stop, place: getPlace(stop.restaurantId) }));
 
-export function getTrails(): TrailSummary[] {
-  return jaipur.trails.map(({ stops, areas, ...trail }) => ({
-    ...trail,
-    stopCount: stops.length,
-    placeCount: new Set(mentions.filter((m) => areas.some((area) => m.area.startsWith(area))).map((m) => m.place)).size,
-  }));
-}
-
-export function getOldCityStops(): Featured<TrailStop>[] {
-  const trail = jaipur.trails.find((t) => t.slug === jaipur.OLD_CITY);
-  return (trail?.stops ?? []).map(withPlace);
-}
-
-export const getGuideCount = () => new Set(mentions.map((m) => m.url)).size;
+export const getGuideCount = () => new Set(mentions.map((m) => m.guide)).size;

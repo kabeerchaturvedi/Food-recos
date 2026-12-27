@@ -1,8 +1,14 @@
-import type { Review, Score } from "@/types/food";
+import type { ReviewSource, Score } from "@/types/food";
+
+export interface Opinion {
+  source: ReviewSource;
+  /** From -1 (hated it) to 1 (loved it). */
+  sentiment: number;
+}
 
 /**
  * Neutral reviews assumed before any real ones arrive. They stop a single
- * glowing post from outranking a dish that many people like.
+ * glowing post from outranking a place that many people like.
  */
 const PRIOR_REVIEWS = 5;
 
@@ -10,7 +16,7 @@ const PRIOR_REVIEWS = 5;
  * Pools every review into one 0-10 score, whatever its source.
  * Returns null when there is nothing to score.
  */
-export function scoreReviews(reviews: Review[]): Score | null {
+export function scoreReviews(reviews: Opinion[]): Score | null {
   if (reviews.length === 0) return null;
 
   const bySource: Score["bySource"] = {};

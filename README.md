@@ -1,8 +1,9 @@
 # Food-recos
 
-Recommends dishes and restaurants in Jaipur, scored from what people say about them online.
+Recommends dishes and restaurants in Jaipur, ranked by what published food guides say about them.
 
-The site is called **Kachori Club**. It has a discovery homepage and a walking guide to the Old City.
+The site is called **Kachori Club**. It ranks places on a list and a map, and has a
+walking guide to the Old City.
 
 ## Run it
 
@@ -23,29 +24,35 @@ Then open http://localhost:3000.
 ## Structure
 
 ```
+public/         The kachori photo
 src/
   app/          Pages, layout, and design tokens (globals.css)
-  components/   Cards, header, saved trail, and stand-in illustrations
-  data/         Guide mentions (mentions.json) and featured places (jaipur.ts)
-  lib/          Data access (food.ts), scoring (scoring.ts), and the saved trail
+  components/   Ranked list, map, dish board, Old City walk, header, saved trail
+  data/         Guide mentions (mentions.json) and hand-written details (jaipur.ts)
+  lib/          Data access (food.ts), scoring, dish categories, the map, and the saved trail
   types/        Data model (food.ts)
 ```
 
-## Data model
+## How the ranking works
 
-- **Mention**: one guide naming one place, and usually a dish there. Imported, never edited by hand.
-- **Restaurant**: name, area, cost for two, hours, and the page those details come from.
-- **Dish**: one dish at one restaurant, with price, diet, spice level, best time and photo.
-- **Review**: one opinion from one source, with a link to the original and a sentiment from -1 to 1.
-- **Score**: 0 to 10, calculated from all the reviews of a dish or restaurant.
-
-Every review counts equally, whatever its source. The score starts from a few neutral
-reviews, so a dish with one rave doesn't outrank one that many people like.
+- A **mention** is one guide naming one place, and usually a dish there, with a sentiment from -1 to 1.
+  Mentions are imported, never edited by hand.
+- Each **guide** gets one vote per place, however many posts or dishes it covers. A guide is a website.
+- The **score** runs from 0 to 10. It starts from five neutral votes, so a place with one rave doesn't
+  outrank one that many guides like.
+- Second-hand praise ("I heard it's good") counts for half. Reddit comments and cafés' own websites don't
+  count at all.
 
 ## Adding places
 
-Featured places, dishes, and trail stops are written by hand in `src/data/jaipur.ts`. Each one must be named
-in at least one guide, and hours or prices need a source. `npm test` checks both. If no source gives the
-hours or price, leave them as `null` and the page says so or leaves them out.
+Every place in `mentions.json` appears on the list. Hours, prices, must-try dishes and walk stops are written
+by hand in `src/data/jaipur.ts`. Each place there must be named in at least one guide, and hours or prices need
+a source. `npm test` checks both.
 
-There are no photos yet. Drawings in `src/components/illustration.tsx` stand in for them.
+The map in `src/lib/city-map.ts` is drawn by hand and places neighbourhoods, not exact addresses. A new area
+needs an entry in `NEIGHBOURHOODS` to get a pin.
+
+## Credits
+
+Kachori photo: [Jodhpuri Kanda(Pyaaz) Kachori](https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori.jpg)
+by PabIoChocobar, CC0, with the background removed and the colours brightened.
