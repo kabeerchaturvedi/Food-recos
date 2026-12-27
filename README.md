@@ -32,7 +32,7 @@ The repository's Pages source must be set to **GitHub Actions**.
 src/
   app/          Pages, layout, and design tokens (globals.css)
   components/   Ranked list, map, dish board, Old City walk, header, saved trail
-  images/       The Jaipur photos at the top of the homepage
+  images/       The Jaipur collage at the top of the homepage
   data/         Guide mentions (mentions.json) and hand-written details (jaipur.ts)
   lib/          Data access (food.ts), scoring, dish categories, the map, and the saved trail
   types/        Data model (food.ts)
