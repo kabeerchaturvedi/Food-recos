@@ -3,6 +3,7 @@ import mentionsJson from "@/data/mentions.json";
 import { categoriesOf, type CategoryId } from "@/lib/categories";
 import { neighbourhoodOf, type NeighbourhoodId } from "@/lib/city-map";
 import { scoreReviews } from "@/lib/scoring";
+import { guideName, pickedBy, REDDIT_USER } from "@/lib/sources";
 import type { Debated, Mention, MustTry, Restaurant, TrailStop } from "@/types/food";
 
 /** The only module that knows where data comes from. */
@@ -24,6 +25,8 @@ export interface Place {
   score: number;
   /** The guides and people who recommend it, newest first. */
   fans: Voice[];
+  /** Who recommends it, in a few words. */
+  pickedBy: string;
   /** The ones who were lukewarm or disliked it. */
   critics: Voice[];
   /** Dishes a guide recommends here, the most recommended first. */
@@ -57,7 +60,7 @@ function toVoice(rows: Mention[]): Voice {
   const newest = rows.reduce((a, b) => ((b.publishedAt ?? "") > (a.publishedAt ?? "") ? b : a));
   const isGuide = newest.source === "blog";
   return {
-    name: isGuide ? newest.voice : "a Reddit user",
+    name: isGuide ? guideName(newest.voice) : REDDIT_USER,
     url: newest.url,
     year: newest.publishedAt?.slice(0, 4) ?? null,
     isGuide,
@@ -85,6 +88,7 @@ function toPlace(mentionedAs: string, rows: Mention[]): Place {
     // Each voice gets one vote, however many dishes or posts it covers.
     score: scoreReviews(voices)!.value,
     fans: newestFirst(voices.filter((v) => v.sentiment > 0)),
+    pickedBy: pickedBy(voices.filter((v) => v.sentiment > 0).map((v) => v.voice.name)),
     critics: newestFirst(voices.filter((v) => v.sentiment <= 0)),
     dishes,
     categories: categoriesOf(dishes),
@@ -108,12 +112,13 @@ function getPlace(id: Restaurant["id"]): Place {
 /** Every place, best first. */
 export const getRankedPlaces = (): Place[] => ranked;
 
-export function getMustTries(): (MustTry & { place: Place; fanCount: number })[] {
+export function getMustTries(): (MustTry & { place: Place; pickedBy: string })[] {
   return jaipur.mustTries
     .map((pick) => {
       const known = jaipur.restaurants.find((r) => r.id === pick.restaurantId)!;
-      const counts = new Map(countDishes(mentions.filter((m) => m.place === (known.mentionedAs ?? known.name))));
-      return { ...pick, place: getPlace(pick.restaurantId), fanCount: counts.get(pick.dish) ?? 0 };
+      const fans = mentions.filter((m) => m.place === (known.mentionedAs ?? known.name) && m.dish === pick.dish && m.sentiment > 0);
+      const names = [...groupBy(fans, (m) => m.voice).values()].map((rows) => toVoice(rows).name);
+      return { ...pick, place: getPlace(pick.restaurantId), pickedBy: pickedBy(names), fanCount: names.length };
     })
     .sort((a, b) => b.fanCount - a.fanCount);
 }

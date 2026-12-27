@@ -12,7 +12,7 @@ export function SaveButton({ spot, className = "" }: { spot: SavedSpot; classNam
       aria-pressed={saved}
       aria-label={`Save ${spot.name}`}
       onClick={() => toggleSpot(spot)}
-      className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150 hover:bg-emerald-soft ${saved ? "text-emerald" : "text-muted"} ${className}`}
+      className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150 hover:bg-line ${saved ? "text-accent" : "text-muted"} ${className}`}
     >
       <Icon name={saved ? "bookmark_added" : "bookmark_add"} className="size-6" />
     </button>

@@ -1,37 +1,42 @@
 @import "tailwindcss";
 
-/* Emerald, marigold and pink sandstone from the Kachori Club brand. */
+/* Emerald, marigold and the pink sandstone of the old city. The second colour of each pair is dark mode. */
 @theme {
-  --color-emerald: #003b1b;
+  /* The same in both themes: the green bands, and what sits on them. */
+  --color-emerald: light-dark(#003b1b, #002412);
   --color-emerald-soft: #cfe3d3;
   --color-emerald-line: #6d9a7c;
   --color-marigold: #f0913a;
-  --color-marigold-deep: #d9761f;
-  --color-ink: #17251c;
-  --color-muted: #55635a;
-  --color-line: #dfe6df;
-  --color-wash: #f1f5f0;
-  --color-new: #b3261e;
+  --color-coal: #17251c;
+  --color-gulabi: #f9b8a4;
+
+  --color-paper: light-dark(#ffffff, #0f1511);
+  --color-ink: light-dark(#17251c, #f0f5f0);
+  --color-muted: light-dark(#55635a, #a5b5aa);
+  --color-line: light-dark(#dfe6df, #2a362e);
+  --color-wash: light-dark(#f1f5f0, #19231c);
+  --color-accent: light-dark(#003b1b, #a3dcb5);
+  --color-new: light-dark(#b3261e, #ff9488);
+  --color-number: light-dark(#d9761f, #f0913a);
+
+  /* The must-tries band */
+  --color-feature: light-dark(#f0913a, #2b1a0b);
+  --color-feature-ink: light-dark(#17251c, #ffc793);
 
   /* Score bubbles. The number is always shown, so colour is never the only cue. */
   --color-score-high: #1f7a45;
   --color-score-mid: #4c7f2c;
   --color-score-low: #f2b661;
 
-  --color-map-land: #eef0e6;
-  --color-map-park: #d3e3c6;
-  --color-map-water: #b9dbe6;
-  --color-map-wall: #f7cdb4;
-  --color-map-wall-edge: #d98a5f;
-  --color-map-bazaar: #fff4ea;
+  --color-map-land: light-dark(#eef0e6, #1b2620);
+  --color-map-park: light-dark(#d3e3c6, #25402d);
+  --color-map-water: light-dark(#b9dbe6, #1f4654);
+  --color-map-road: light-dark(#ffffff, #35443a);
+  --color-map-wall: light-dark(#f7cdb4, #5e3626);
+  --color-map-wall-edge: light-dark(#d98a5f, #b8714c);
+  --color-map-bazaar: light-dark(#fff4ea, #84533d);
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --animate-roll: roll linear both;
-
-  @keyframes roll {
-    from { rotate: -14deg; }
-    to { rotate: 96deg; }
-  }
 }
 
 @theme inline {
@@ -42,6 +47,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
   button:not(:disabled) {
     cursor: pointer;
@@ -52,7 +64,7 @@
   }
   ::selection {
     background: var(--color-marigold);
-    color: var(--color-ink);
+    color: var(--color-coal);
   }
 }
 
@@ -73,16 +85,6 @@
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-/* The kachori rolls as the hero scrolls away. Browsers without scroll timelines show it still. */
-@utility roll-on-scroll {
-  rotate: -14deg;
-  @supports (animation-timeline: scroll()) {
-    animation: var(--animate-roll);
-    animation-timeline: scroll();
-    animation-range: 0 900px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

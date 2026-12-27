@@ -32,7 +32,7 @@ export function OldCityWalk({ stops }: { stops: ReturnType<typeof getOldCityStop
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
               className={`rounded-full border-[1.5px] px-4 py-2.5 text-[15px] font-semibold transition-colors duration-150 ${
-                filter === value ? "border-emerald bg-emerald text-white" : "border-line text-emerald hover:border-emerald"
+                filter === value ? "border-accent bg-accent text-paper" : "border-line text-accent hover:border-accent"
               }`}
             >
               {label}
@@ -50,11 +50,11 @@ export function OldCityWalk({ stops }: { stops: ReturnType<typeof getOldCityStop
             ]);
             return (
               <li key={place.id} className="flex gap-4 border-t border-line py-7 sm:gap-6">
-                <span className="w-10 shrink-0 font-display text-[40px] leading-none font-extrabold text-marigold-deep tabular-nums">{index + 1}</span>
+                <span className="w-10 shrink-0 font-display text-[40px] leading-none font-extrabold text-number tabular-nums">{index + 1}</span>
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-2xl leading-tight font-bold">{place.name}</h2>
+                      <h2 className="text-[26px] leading-tight font-extrabold tracking-tight">{place.name}</h2>
                       <p className="text-muted"><em>{place.area}</em>, {stop.times.join(" or ")}</p>
                     </div>
                     <div className="flex items-center gap-1">
@@ -71,7 +71,7 @@ export function OldCityWalk({ stops }: { stops: ReturnType<typeof getOldCityStop
                         <span aria-hidden="true"> · </span>
                       </>
                     )}
-                    <a href={mapsUrl(place)} target="_blank" rel="noreferrer" className="font-semibold text-emerald underline underline-offset-4">Open in Google Maps</a>
+                    <a href={mapsUrl(place)} target="_blank" rel="noreferrer" className="font-semibold text-accent underline underline-offset-4">Open in Google Maps</a>
                   </p>
                 </div>
               </li>
@@ -86,7 +86,7 @@ export function OldCityWalk({ stops }: { stops: ReturnType<typeof getOldCityStop
             <span
               key={stop.place.id}
               style={pinPosition(stop.at, OLD_CITY_VIEW)}
-              className={`absolute grid size-8.5 -translate-1/2 place-items-center rounded-full bg-emerald font-bold text-white ring-3 ring-white transition-opacity duration-150 ${isOn(stop) ? "" : "opacity-30"}`}
+              className={`absolute grid size-8.5 -translate-1/2 place-items-center rounded-full bg-emerald font-bold text-white ring-3 ring-paper transition-opacity duration-150 ${isOn(stop) ? "" : "opacity-30"}`}
             >
               {index + 1}
             </span>

@@ -15,7 +15,7 @@ export default function OldCityGuide() {
     <>
       <section className="bg-emerald text-white">
         <div className="shell flex flex-col items-start gap-6 pt-10 pb-14 lg:pt-16 lg:pb-20">
-          <h1 className="headline text-[38px] lg:text-[72px]">Five stops inside the pink walls</h1>
+          <h1 className="headline text-[44px] lg:text-[96px]">Five stops inside the pink walls</h1>
           <p className="max-w-140 text-lg text-pretty text-emerald-soft lg:text-xl">
             Jalebi for breakfast in Chaura Rasta, ghewar in Johari Bazaar, and dinner in a City Palace courtyard.
           </p>
@@ -23,7 +23,7 @@ export default function OldCityGuide() {
             href={walkingRouteUrl(stops.map((stop) => stop.place))}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-marigold px-6 py-3.5 font-bold text-ink hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full bg-marigold px-6 py-3.5 font-bold text-coal hover:bg-white"
           >
             <Icon name="directions_walk" /> Open the route in Google Maps
           </a>

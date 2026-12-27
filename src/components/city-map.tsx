@@ -24,7 +24,7 @@ export function CityMap({ view = WHOLE_CITY, className = "", children }: { view?
       <svg viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} aria-hidden="true" className="block h-auto w-full">
         {PARKS.map((d) => <path key={d} d={d} className="fill-map-park" />)}
         <path d={LAKE} className="fill-map-water" />
-        <g fill="none" strokeWidth="5" strokeLinejoin="round" className="stroke-white">
+        <g fill="none" strokeWidth="5" strokeLinejoin="round" className="stroke-map-road">
           {ROADS.map((d) => <path key={d} d={d} />)}
         </g>
         <path d={WALLED_CITY} strokeWidth="1.5" className="fill-map-wall stroke-map-wall-edge" />
