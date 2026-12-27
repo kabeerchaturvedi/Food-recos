@@ -2,7 +2,7 @@
 
 Recommends dishes and restaurants in Jaipur, ranked by what food guides and Reddit users say about them.
 
-The site is called **Chaupar**. It ranks places on a list and a map, and has a
+The site is called **Gulabi Bites**. It ranks places on a list and a map, and has a
 walking guide to the Old City.
 
 ## Run it

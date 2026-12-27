@@ -1,1 +1,1 @@
-export const SITE_NAME = "Chaupar";
+export const SITE_NAME = "Gulabi Bites";
