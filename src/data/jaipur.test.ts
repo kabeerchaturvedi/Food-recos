@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Mention } from "@/types/food";
-import { cravings, dishes, featuredGem, gems, openings, restaurants, trails } from "./jaipur.ts";
+import { cravings, debated, dishes, featuredGem, gems, openings, restaurants, trails } from "./jaipur.ts";
 
 const mentions: Mention[] = JSON.parse(readFileSync(new URL("./mentions.json", import.meta.url), "utf8"));
 const named = (id: string) => {
@@ -19,7 +19,7 @@ test("every dish is named in at least one guide of its restaurant", () => {
 });
 
 test("every pick points to a known restaurant", () => {
-  const picks = [...cravings, ...openings, ...gems, featuredGem, ...trails.flatMap((t) => t.stops)];
+  const picks = [...cravings, ...openings, ...gems, ...debated, featuredGem, ...trails.flatMap((t) => t.stops)];
   for (const { restaurantId } of picks) assert.ok(named(restaurantId), restaurantId);
 });
 

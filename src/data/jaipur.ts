@@ -1,4 +1,4 @@
-import type { Craving, Dish, Pick, Restaurant, Trail } from "@/types/food";
+import type { Craving, Debated, Dish, Pick, Restaurant, Trail } from "@/types/food";
 
 /**
  * The places and dishes featured on the site, written by hand from the guides
@@ -69,6 +69,41 @@ export const restaurants: Restaurant[] = [
     id: "chor-bizarre", slug: "chor-bizarre", name: "Chor Bizarre", area: "Tonk Road",
     costForTwo: 4000, hours: null, pureVeg: false, googlePlaceId: null,
     detailsUrl: "https://oteats.outlooktraveller.com/features/guides/check-out-this-list-for-jaipurs-newest-restaurant-openings",
+  },
+  {
+    id: "anokhi", slug: "anokhi-cafe", name: "Anokhi Café", area: "C-Scheme",
+    costForTwo: 750, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://traveltriangle.com/blog/cafes-in-jaipur/",
+  },
+  {
+    id: "tapri", slug: "tapri-central", name: "Tapri Central", area: "C-Scheme",
+    costForTwo: 1000, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://www.timeout.com/india/restaurants/best-restaurants-jaipur",
+  },
+  {
+    id: "quaint", slug: "cafe-quaint", name: "Café Quaint", area: "Jawahar Kala Kendra",
+    costForTwo: 600, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://traveltriangle.com/blog/cafes-in-jaipur/",
+  },
+  {
+    id: "bagh", slug: "once-upon-a-time-at-the-bagh", name: "Once Upon a Time at The Bagh", area: "Vidyadhar Bagh",
+    costForTwo: 3000, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://www.timeout.com/india/restaurants/best-restaurants-jaipur",
+  },
+  {
+    id: "lazy-mojo", slug: "cafe-lazy-mojo", name: "Cafe Lazy Mojo", area: "Malviya Nagar",
+    costForTwo: 700, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://traveltriangle.com/blog/cafes-in-jaipur/",
+  },
+  {
+    id: "auberge", slug: "cafe-auberge", name: "Cafe Auberge", area: "Civil Lines",
+    costForTwo: 1000, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://magicpin.in/blog/cafes-in-jaipur/",
+  },
+  {
+    id: "brown-sugar", slug: "brown-sugar", name: "Brown Sugar", mentionedAs: "Brown Sugar Cafe and Lounge", area: "C-Scheme",
+    costForTwo: 600, hours: null, pureVeg: false, googlePlaceId: null,
+    detailsUrl: "https://traveltriangle.com/blog/cafes-in-jaipur/",
   },
 ];
 
@@ -144,6 +179,56 @@ export const gems: Pick[] = [
   {
     restaurantId: "handi", order: "Laal maas", scene: "curry",
     note: "Slow-cooked handi maas, fiery laal maas and kebabs. It's a busy one, so book a couple of days ahead.",
+  },
+];
+
+/**
+ * Places the guides recommend but a local reviewer was let down by. The reviews
+ * are one person's view from 2024, put in our own words, so never present them
+ * as proof that a place got worse.
+ */
+export const debated: Debated[] = [
+  {
+    restaurantId: "tapri",
+    praise: "Masala chai, tadka Maggi and khakra pizza.",
+    criticism: "Overpriced Maggi, and noisy.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1hew7xs/",
+  },
+  {
+    restaurantId: "bagh",
+    praise: "Laal maas, dal makhani and mutton chapli kebab.",
+    criticism: "Lovely setting, but disliked the service and the ₹3,000 minimum order.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1hew7xs/",
+  },
+  {
+    restaurantId: "quaint",
+    praise: "Sourdough toast, waffles and hibiscus iced tea.",
+    criticism: "Great outdoors, but short-staffed, with overpriced and middling food.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1f76f1f/",
+  },
+  {
+    restaurantId: "lazy-mojo",
+    praise: "Baked nachos, masala lemonade and pasta.",
+    criticism: "Noisy, bland and expensive, though they later heard it had improved.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1f76f1f/",
+  },
+  {
+    restaurantId: "anokhi",
+    praise: "Bagels, coffee cake and sandwiches.",
+    criticism: "Overpriced, with food served cold.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1hew7xs/",
+  },
+  {
+    restaurantId: "brown-sugar",
+    praise: "Pizza, pasta and the KitKat shake.",
+    criticism: "Poor snacks and decent pastries.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1hew7xs/",
+  },
+  {
+    restaurantId: "auberge",
+    praise: "Listed as a café to try, with no dish singled out.",
+    criticism: "Calm, unusual setting, but weak and overpriced food.",
+    criticismUrl: "https://www.reddit.com/r/jaipur/comments/1hew7xs/",
   },
 ];
 

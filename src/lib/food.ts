@@ -1,7 +1,7 @@
 import * as jaipur from "@/data/jaipur";
 import mentionsJson from "@/data/mentions.json";
 import { scoreReviews } from "@/lib/scoring";
-import type { Craving, Dish, Mention, Pick, Restaurant, Review, Score, Trail, TrailStop } from "@/types/food";
+import type { Craving, Debated, Dish, Mention, Pick, Restaurant, Review, Score, Trail, TrailStop } from "@/types/food";
 
 /** The only module that knows where data comes from. */
 
@@ -16,6 +16,11 @@ export type TrailSummary = Omit<Trail, "stops" | "areas"> & { stopCount: number;
 const mentionsOf = (restaurant: Restaurant) =>
   mentions.filter((m) => m.place === (restaurant.mentionedAs ?? restaurant.name));
 
+const withPlace = <T extends { restaurantId: Restaurant["id"] }>(pick: T): T & { place: Place } => ({
+  ...pick,
+  place: getPlace(pick.restaurantId),
+});
+
 const byScore = (a: { score: Score | null }, b: { score: Score | null }) =>
   (b.score?.value ?? -1) - (a.score?.value ?? -1);
 
@@ -24,8 +29,6 @@ function getPlace(id: Restaurant["id"]): Place {
   if (!restaurant) throw new Error(`No restaurant with the id ${id}`);
   return { ...restaurant, guideCount: new Set(mentionsOf(restaurant).map((m) => m.url)).size };
 }
-
-const withPlace = <T extends Pick>(pick: T): Featured<T> => ({ ...pick, place: getPlace(pick.restaurantId) });
 
 function reviewsOf(dish: Dish, restaurant: Restaurant): Review[] {
   return mentionsOf(restaurant)
@@ -54,6 +57,15 @@ export function getMustTries(): RankedDish[] {
 export const getCravings = (): Featured<Craving>[] => jaipur.cravings.map(withPlace);
 export const getOpenings = (): Featured[] => jaipur.openings.map(withPlace);
 export const getGems = () => ({ featured: withPlace(jaipur.featuredGem), others: jaipur.gems.map(withPlace) });
+
+/** Includes the year of the newest guide, so readers can weigh it against the review. */
+export function getDebated(): (Debated & { place: Place; latestGuide: string })[] {
+  return jaipur.debated.map((entry) => {
+    const pick = withPlace(entry);
+    const dates = mentionsOf(pick.place).map((m) => m.publishedAt).sort();
+    return { ...pick, latestGuide: dates[dates.length - 1].slice(0, 4) };
+  });
+}
 
 export function getTrails(): TrailSummary[] {
   return jaipur.trails.map(({ stops, areas, ...trail }) => ({

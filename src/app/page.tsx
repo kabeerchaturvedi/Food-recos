@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CravingHero } from "@/components/craving-hero";
+import { DebatedPlaces } from "@/components/debated-places";
 import { DishCard } from "@/components/dish-card";
 import { HiddenGems } from "@/components/hidden-gems";
 import { Icon } from "@/components/icon";
@@ -7,7 +8,7 @@ import { Marquee } from "@/components/marquee";
 import { PlaceCard } from "@/components/place-card";
 import { SectionHeading } from "@/components/section-heading";
 import { TrailCard } from "@/components/trail-card";
-import { getCravings, getGems, getGuideCount, getMustTries, getOpenings, getTrails } from "@/lib/food";
+import { getCravings, getDebated, getGems, getGuideCount, getMustTries, getOpenings, getTrails } from "@/lib/food";
 import { GUIDE_HREF } from "@/lib/routes";
 
 const ASIDE = "max-w-md text-body-md text-pretty text-on-surface-variant";
@@ -74,6 +75,18 @@ export default function Home() {
         <section id="hidden-gems" aria-labelledby="gems-title" className="shell reveal py-8 lg:py-16">
           <SectionHeading id="gems-title" eyebrow="Local stalwarts" title="Hidden Gems & Morning Rituals" />
           <HiddenGems {...getGems()} />
+        </section>
+      </div>
+
+      <div className="border-t border-outline-variant bg-surface-low">
+        <section aria-labelledby="debated" className="shell reveal py-8 lg:py-16">
+          <SectionHeading id="debated" eyebrow="Know before you go" title="Loved by Guides, Debated Locally">
+            <p className={ASIDE}>
+              Food guides recommend these seven, but a Jaipur regular left disappointed. It&apos;s one person&apos;s view from 2024, so
+              things may have changed.
+            </p>
+          </SectionHeading>
+          <DebatedPlaces entries={getDebated()} />
         </section>
       </div>
     </>

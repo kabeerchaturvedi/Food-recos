@@ -69,6 +69,16 @@ export interface Craving extends Pick {
   badge: string;
 }
 
+/** A place where the guides and a local reviewer disagree. */
+export interface Debated {
+  restaurantId: Restaurant["id"];
+  /** What the guides like there. */
+  praise: string;
+  /** What the reviewer said, in our own words. */
+  criticism: string;
+  criticismUrl: string;
+}
+
 export interface TrailStop extends Pick {
   times: TimeOfDay[];
   badge: string;
