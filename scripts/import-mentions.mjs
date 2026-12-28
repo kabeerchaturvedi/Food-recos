@@ -72,6 +72,8 @@ const rows = lines.map((cells, index) => {
 });
 
 const mentions = rows.filter(isUsable).map((row) => {
+  // These become links on the page, so nothing like javascript: may get in.
+  if (row.source_url && !row.source_url.startsWith("https://")) throw new Error(`Not an https link: ${row.source_url}`);
   const sentiment = OPINIONS[row.opinion];
   if (sentiment === undefined || !row.place || !voiceOf(row)) {
     throw new Error(`Incomplete row: ${JSON.stringify(row)}`);
