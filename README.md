@@ -5,6 +5,8 @@ Recommends dishes and restaurants in Jaipur, ranked by what food guides and Redd
 The site is called **Gulabi Bites**. It ranks places on a list and a map, and has a
 walking guide to the Old City.
 
+Live at https://www.food-reccos.online/
+
 ## Run it
 
 ```bash
@@ -25,6 +27,9 @@ Then open http://localhost:3000.
 
 Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds and puts the site on GitHub Pages.
 The repository's Pages source must be set to **GitHub Actions**.
+
+The custom domain is set in the same place, under **Settings > Pages**, not by a `CNAME` file. After changing it,
+run the workflow again: the links in the pages are built for the address that was set when the build ran.
 
 ## Structure
 

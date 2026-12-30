@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-/** Set by the GitHub Pages workflow, because the site lives under /Food-recos there. */
+/** Set by the GitHub Pages workflow: empty on a custom domain, "/Food-recos" without one. */
 const basePath = process.env.PAGES_BASE_PATH;
 
 const nextConfig: NextConfig = {
