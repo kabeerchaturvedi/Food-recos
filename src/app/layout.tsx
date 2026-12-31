@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, Syne } from "next/font/google";
+import { Analytics } from "@/components/analytics";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { THEME_SCRIPT } from "@/lib/theme";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <Analytics />
       </body>
     </html>
   );

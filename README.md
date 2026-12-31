@@ -31,6 +31,12 @@ The repository's Pages source must be set to **GitHub Actions**.
 The custom domain is set in the same place, under **Settings > Pages**, not by a `CNAME` file. After changing it,
 run the workflow again: the links in the pages are built for the address that was set when the build ran.
 
+## Visitor numbers
+
+Visits are counted by [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics), which works
+without moving the domain's DNS. Set `ANALYTICS_TOKEN` in `src/lib/site.ts` to the token in the site's Cloudflare
+snippet. While it is empty, the site works as usual and counts nothing.
+
 ## Structure
 
 ```
