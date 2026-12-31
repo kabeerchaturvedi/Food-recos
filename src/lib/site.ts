@@ -1,4 +1,4 @@
-export const SITE_NAME = "Gulabi Bites";
+export const SITE_NAME = "Food Reccos";
 
 /** The custom domain set in the repository's GitHub Pages settings. */
 export const SITE_URL = "https://www.food-reccos.online";

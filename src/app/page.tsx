@@ -1,11 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { DebatedList } from "@/components/debated-list";
 import { DishBoard } from "@/components/dish-board";
+import { HeroPhoto } from "@/components/hero-photo";
+import { JsonLd } from "@/components/json-ld";
 import { Ranking } from "@/components/ranking";
 import { getDebated, getGuideCount, getMustTries, getRankedPlaces } from "@/lib/food";
-import { GUIDE_HREF } from "@/lib/routes";
-import jaipurPostcards from "@/images/jaipur-postcards.webp";
+import { GUIDE_HREF, HOME_HREF, PLACES_HREF } from "@/lib/routes";
+import { pageMetadata, websiteJsonLd } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
+
+export const metadata = pageMetadata({
+  title: `Where to eat in Jaipur: best food and cafés | ${SITE_NAME}`,
+  description: `${getRankedPlaces().length} Jaipur restaurants, cafés and street food stalls, ranked by what ${getGuideCount()} food guides and local Reddit users recommend. See what to order and where.`,
+  path: HOME_HREF,
+});
 
 export default function Home() {
   const places = getRankedPlaces();
@@ -25,13 +33,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          {/* A phone shows the top half, down to the title, so the list stays close. */}
-          <Image
-            src={jaipurPostcards}
-            alt="Twelve photos of Jaipur's palaces, gates and painted arches, titled Jaipur Postcards"
-            preload
-            className="w-full object-cover object-top max-md:aspect-square md:w-72 lg:w-92"
-          />
+          <HeroPhoto />
         </div>
       </section>
 
@@ -39,6 +41,9 @@ export default function Home() {
         <h2 id="list-title" className="headline text-[42px] lg:text-[64px]">The list</h2>
         <p className="mt-2 mb-6 text-lg text-muted">Scores run from 0 to 10 and climb as more people agree. Tap a place to see everyone who picked it.</p>
         <Ranking places={places} />
+        <p className="mt-6">
+          <Link href={PLACES_HREF} className="font-semibold text-accent underline underline-offset-4">See all {places.length} places by neighbourhood</Link>
+        </p>
       </section>
 
       <section id="must-tries" aria-labelledby="must-tries-title" className="bg-feature text-feature-ink">
@@ -58,6 +63,7 @@ export default function Home() {
         </div>
         <DebatedList entries={getDebated()} />
       </section>
+      <JsonLd items={[websiteJsonLd()]} />
     </>
   );
 }
