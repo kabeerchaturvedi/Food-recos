@@ -2,8 +2,8 @@
 
 Recommends dishes and restaurants in Jaipur, ranked by what food guides and Reddit users say about them.
 
-The site is called **Gulabi Bites**. It ranks places on a list and a map, and has a
-walking guide to the Old City.
+The site is called **Food Reccos**. It ranks places on a list and a map, lists them
+all by neighbourhood, and has a walking guide to the Old City.
 
 Live at https://www.food-reccos.online/
 
@@ -48,6 +48,14 @@ src/
   lib/          Data access (food.ts), scoring, dish categories, the map, and the saved trail
   types/        Data model (food.ts)
 ```
+
+## Search engines
+
+- Each page gets its title, description, canonical address and link preview from `pageMetadata()` in `src/lib/seo.ts`.
+- `src/app/sitemap.ts` lists the pages for search engines. Add new pages there. The dates come from git, so the deploy
+  fetches the full history.
+- The link preview is `src/app/opengraph-image.jpg`.
+- Our scores are left out of the structured data, because Google doesn't allow ratings gathered from other websites.
 
 ## How the ranking works
 

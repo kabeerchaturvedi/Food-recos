@@ -11,10 +11,8 @@ const body = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], weight: [
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  // "./" resolves to each page's own path, so every page names its address on the main domain.
-  alternates: { canonical: "./" },
-  title: { default: `${SITE_NAME}: where to eat in Jaipur`, template: `%s | ${SITE_NAME}` },
-  description: "Jaipur's restaurants, street food and cafés, ranked by how many food guides and Reddit users recommend them.",
+  // Each page sets its own title, description and canonical address with pageMetadata().
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

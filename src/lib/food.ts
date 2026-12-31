@@ -1,7 +1,7 @@
 import * as jaipur from "@/data/jaipur";
 import mentionsJson from "@/data/mentions.json";
 import { categoriesOf, type CategoryId } from "@/lib/categories";
-import { neighbourhoodOf, type NeighbourhoodId } from "@/lib/city-map";
+import { NEIGHBOURHOODS, neighbourhoodOf, type NeighbourhoodId } from "@/lib/city-map";
 import { scoreReviews } from "@/lib/scoring";
 import { guideName, pickedBy, REDDIT_USER } from "@/lib/sources";
 import type { Debated, Mention, MustTry, Restaurant, TrailStop } from "@/types/food";
@@ -111,6 +111,14 @@ function getPlace(id: Restaurant["id"]): Place {
 
 /** Every place, best first. */
 export const getRankedPlaces = (): Place[] => ranked;
+
+/** Every place under its neighbourhood, the neighbourhoods with the most places first. */
+export function getPlacesByNeighbourhood(): { id: string; name: string; places: Place[] }[] {
+  const groups = NEIGHBOURHOODS.map(({ id, name }) => ({ id, name, places: ranked.filter((p) => p.neighbourhood === id) }))
+    .filter(({ places }) => places.length > 0)
+    .sort((a, b) => b.places.length - a.places.length);
+  return [...groups, { id: "elsewhere", name: "Elsewhere in Jaipur", places: ranked.filter((p) => p.neighbourhood === null) }];
+}
 
 /** The most widely recommended first. `pickedBy` is empty when only we recommend the dish. */
 export function getMustTries(): (MustTry & { place: Pick<Restaurant, "name" | "area">; pickedBy: string })[] {
