@@ -112,13 +112,14 @@ function getPlace(id: Restaurant["id"]): Place {
 /** Every place, best first. */
 export const getRankedPlaces = (): Place[] => ranked;
 
-export function getMustTries(): (MustTry & { place: Place; pickedBy: string })[] {
+/** The most widely recommended first. `pickedBy` is empty when only we recommend the dish. */
+export function getMustTries(): (MustTry & { place: Pick<Restaurant, "name" | "area">; pickedBy: string })[] {
   return jaipur.mustTries
     .map((pick) => {
       const known = jaipur.restaurants.find((r) => r.id === pick.restaurantId)!;
       const fans = mentions.filter((m) => m.place === (known.mentionedAs ?? known.name) && m.dish === pick.dish && m.sentiment > 0);
       const names = [...groupBy(fans, (m) => m.voice).values()].map((rows) => toVoice(rows).name);
-      return { ...pick, place: getPlace(pick.restaurantId), pickedBy: pickedBy(names), fanCount: names.length };
+      return { ...pick, place: known, pickedBy: pickedBy(names), fanCount: names.length };
     })
     .sort((a, b) => b.fanCount - a.fanCount);
 }
