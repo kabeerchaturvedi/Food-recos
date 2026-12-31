@@ -22,6 +22,7 @@ const GUIDE_NAMES: Record<string, string> = {
   "theindiaunscripted.com": "The India Unscripted",
   "travelinsighter.com": "Travel Insighter",
   "lazyatra.com": "Lazyatra",
+  "myyatradiary.com": "My Yatra Diary",
   "trawell.in": "Trawell",
   "greavesindia.com": "Greaves India",
   "cabrentalhub.in": "Cab Rental Hub",

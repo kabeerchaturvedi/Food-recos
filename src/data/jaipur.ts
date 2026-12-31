@@ -137,6 +137,10 @@ export const restaurants: Restaurant[] = [
     id: "the-usual", name: "The Usual", area: "Dhuleshwar Garden",
     costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
   },
+  {
+    id: "khole-ke-hanuman", name: "Khole Ke Hanuman Ji", area: "Laxman Dungri",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
 ];
 
 /**
@@ -156,6 +160,7 @@ export const mustTries: MustTry[] = [
   { group: "classics", restaurantId: "mahaveer", dish: "Rabri", reason: "Sweet milk, cooked down until it's thick and creamy." },
   { group: "classics", restaurantId: "kalkatta", dish: "Dahi vada", reason: "Soft lentil dumplings under cool curd." },
   { group: "classics", restaurantId: "gopal-singh", dish: "Golgappa", reason: "Crisp shells filled with spiced water." },
+  { group: "classics", restaurantId: "khole-ke-hanuman", dish: "Dal baati churma", reason: "A hillside temple whose kitchens cook it for big feasts, village style." },
   { group: "cafes", restaurantId: "curious-life", dish: "Coffee", reason: "Single-origin beans, roasted in-house and brewed your way." },
   { group: "cafes", restaurantId: "tapri", dish: "Chai", reason: "Masala, kesar or adrak, up on a rooftop." },
   { group: "cafes", restaurantId: "sutra", dish: "Cortado", reason: "Espresso softened with a little warm milk.", ownPick: "the Vietnamese coffee" },
