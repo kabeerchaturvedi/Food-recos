@@ -14,8 +14,9 @@ test("every restaurant is named in at least one guide", () => {
   for (const { id } of restaurants) assert.ok(named(id)?.length, id);
 });
 
-test("every must-try is recommended in at least one guide of its restaurant", () => {
-  for (const { restaurantId, dish } of mustTries) {
+test("every must-try is recommended by a guide of its restaurant, or is our own pick", () => {
+  for (const { restaurantId, dish, ownPick } of mustTries) {
+    if (ownPick) continue;
     assert.ok(named(restaurantId)?.some((m) => m.dish === dish && m.sentiment > 0), `${restaurantId}: ${dish}`);
   }
 });

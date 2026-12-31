@@ -26,12 +26,20 @@ export interface Restaurant {
   googlePlaceId: string | null;
 }
 
-/** One line on the dish board: a dish and the place guides send you to for it. */
+export const MUST_TRY_GROUPS = [
+  { id: "classics", title: "Street food and classics" },
+  { id: "cafes", title: "Cafés and coffee" },
+] as const;
+
+/** One line on the dish board: a dish and the place to go for it. */
 export interface MustTry {
+  group: (typeof MUST_TRY_GROUPS)[number]["id"];
   restaurantId: Restaurant["id"];
   dish: string;
   /** One line on why to order it. */
   reason: string;
+  /** Something else we order there ourselves, whether or not a guide mentions it. */
+  ownPick?: string;
 }
 
 /** A place where the guides and a local reviewer disagree. */

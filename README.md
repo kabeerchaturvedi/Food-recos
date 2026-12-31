@@ -52,6 +52,7 @@ src/
 - The **score** runs from 0 to 10. It starts from five neutral votes, so a place with one rave doesn't
   outrank one that many people like.
 - Second-hand praise ("I heard it's good") counts for half. A café's own website doesn't count.
+- Our own must-try picks are labelled as ours on the page and never change a score.
 - Places that nobody recommends are left off, and so are stalls whose name nobody gave.
 
 ## Adding places

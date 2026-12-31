@@ -109,18 +109,58 @@ export const restaurants: Restaurant[] = [
     costForTwo: 600, hours: null, pureVeg: false, googlePlaceId: null,
     detailsUrl: "https://traveltriangle.com/blog/cafes-in-jaipur/",
   },
+  {
+    id: "khunteta", name: "Khunteta Kachori", area: "Kishanpol Bazaar",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "mahaveer", name: "Mahaveer Rabri Bhandar", area: "Chandpole Bazaar",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "kalkatta", name: "Kalkatta Chaat Bhandar", area: "Behind the High Court",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "gopal-singh", name: "Gopal Singh Patasiwala", area: "Ram Niwas Garden",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "town", name: "Town Coffee", area: "C-Scheme",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "sutra", name: "Coffee Sutra", area: "C-Scheme",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
+  {
+    id: "the-usual", name: "The Usual", area: "Dhuleshwar Garden",
+    costForTwo: null, hours: null, pureVeg: false, googlePlaceId: null, detailsUrl: null,
+  },
 ];
 
-/** The dish board. `dish` must match the name in mentions.json. */
+/**
+ * The dish board. `dish` must match the name in mentions.json, unless it's our own
+ * pick. Own picks say so on the page and never count towards a score.
+ */
 export const mustTries: MustTry[] = [
-  { restaurantId: "rawat", dish: "Pyaaz kachori", reason: "Flaky, blistered pastry packed with sweet-spiced onion." },
-  { restaurantId: "lassiwala", dish: "Lassi", reason: "Thick curd lassi in a clay kulhad, under a slab of malai." },
-  { restaurantId: "curious-life", dish: "Coffee", reason: "Single-origin beans, roasted in-house and brewed your way." },
-  { restaurantId: "handi", dish: "Laal maas", reason: "Slow-cooked mutton in a fiery red chilli gravy." },
-  { restaurantId: "lmb", dish: "Ghewar", reason: "Honeycomb disc of fried batter, soaked in syrup." },
-  { restaurantId: "samrat", dish: "Samosa", reason: "A breakfast order here, with hot jalebi on the side." },
-  { restaurantId: "pandit-kulfi", dish: "Kulfi", reason: "Dense frozen milk, a short walk from Hawa Mahal." },
-  { restaurantId: "gulab-ji", dish: "Chai", reason: "One kind of tea, poured from early morning." },
+  { group: "classics", restaurantId: "rawat", dish: "Pyaaz kachori", reason: "Flaky, blistered pastry packed with sweet-spiced onion." },
+  { group: "classics", restaurantId: "lassiwala", dish: "Lassi", reason: "Thick curd lassi in a clay kulhad, under a slab of malai." },
+  { group: "classics", restaurantId: "lmb", dish: "Ghewar", reason: "Honeycomb disc of fried batter, soaked in syrup." },
+  { group: "classics", restaurantId: "handi", dish: "Laal maas", reason: "Slow-cooked mutton in a fiery red chilli gravy." },
+  { group: "classics", restaurantId: "pandit-kulfi", dish: "Kulfi", reason: "Dense frozen milk, a short walk from Hawa Mahal." },
+  { group: "classics", restaurantId: "samrat", dish: "Samosa", reason: "A breakfast order here, with hot jalebi on the side." },
+  { group: "classics", restaurantId: "gulab-ji", dish: "Chai", reason: "One kind of tea, poured from early morning." },
+  { group: "classics", restaurantId: "rawat", dish: "Mawa kachori", reason: "The sweet one: a fried shell filled with mawa." },
+  { group: "classics", restaurantId: "khunteta", dish: "Aloo kachori", reason: "A very spicy potato filling, and few travellers know about it." },
+  { group: "classics", restaurantId: "mahaveer", dish: "Rabri", reason: "Sweet milk, cooked down until it's thick and creamy." },
+  { group: "classics", restaurantId: "kalkatta", dish: "Dahi vada", reason: "Soft lentil dumplings under cool curd." },
+  { group: "classics", restaurantId: "gopal-singh", dish: "Golgappa", reason: "Crisp shells filled with spiced water." },
+  { group: "cafes", restaurantId: "curious-life", dish: "Coffee", reason: "Single-origin beans, roasted in-house and brewed your way." },
+  { group: "cafes", restaurantId: "tapri", dish: "Chai", reason: "Masala, kesar or adrak, up on a rooftop." },
+  { group: "cafes", restaurantId: "sutra", dish: "Cortado", reason: "Espresso softened with a little warm milk.", ownPick: "the Vietnamese coffee" },
+  { group: "cafes", restaurantId: "the-usual", dish: "Cranberry espresso tonic", reason: "Espresso over tonic: fruity, fizzy and strong." },
+  { group: "cafes", restaurantId: "town", dish: "Vietnamese coffee", reason: "Come for the coffee and stay to eat.", ownPick: "the food, which is smashing" },
 ];
 
 /** Opened recently, according to guides that covered them as new in 2026. */

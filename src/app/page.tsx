@@ -43,7 +43,7 @@ export default function Home() {
 
       <section id="must-tries" aria-labelledby="must-tries-title" className="bg-feature text-feature-ink">
         <div className="shell py-14 lg:py-20">
-          <h2 id="must-tries-title" className="headline mb-10 max-w-240 text-[44px] lg:text-[80px]">Eight <span className="whitespace-nowrap">must-tries</span> before you leave</h2>
+          <h2 id="must-tries-title" className="headline mb-10 max-w-240 text-[44px] lg:text-[80px]"><span className="whitespace-nowrap">Must-tries</span> before you leave</h2>
           <DishBoard dishes={getMustTries()} />
         </div>
       </section>
